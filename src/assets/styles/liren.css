@@ -53,7 +53,7 @@ mark{background:linear-gradient(transparent 14%,var(--accent) 14% 90%,transparen
 @keyframes pd{50%{box-shadow:0 0 0 6px #25b34e11}}
 .anno{position:absolute;display:flex;align-items:flex-start;color:var(--ink-2);pointer-events:none}
 .anno .note{font-family:var(--hand);font-size:24px;line-height:1.05}
-.a1{top:8px;right:clamp(24px,calc((100vw - 1440px)/2 + 56px),400px);transform:rotate(4deg)}.a1 svg{transform:translateY(-22px)}
+.a1{top:8px;right:calc(max(32px,(100vw - 1440px)/2 + 32px) + 72px);transform:rotate(4deg)}.a1 svg{transform:translateY(-22px)}
 .a2{top:-112px;left:56px;transform:rotate(-6deg)}
 .review{position:absolute;left:calc(32px + 5%);bottom:-44px;width:min(440px,46%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 30px 60px -30px #000b}
 .review q{display:block;font-family:var(--serif);font-size:clamp(20px,1.9vw,26px);line-height:1.2;quotes:"“" "”"}
