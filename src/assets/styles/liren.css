@@ -318,3 +318,71 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-rad
 .team-card p{margin-top:14px;font-size:14px;line-height:1.5;color:var(--ink-2);max-width:300px}
 @media(max-width:1023px){.team-grid{grid-template-columns:1fr;gap:40px}.team{padding-bottom:80px}}
 @media(max-width:479px){.team-cards{gap:20px}.kind-q{padding:24px}}
+
+/* ---------- Service pages (shared by /seo-article-writing/ and the other service pages) ---------- */
+.svc-sec{padding:0 0 120px}
+.svc-h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance;margin-top:20px}
+.svc-h2 em{font-style:italic;color:var(--ink-2)}
+.svc-head{text-align:center;max-width:860px;margin:0 auto 56px}
+.svc-head .page-lead{margin-top:20px}
+.svc-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.svc-since{margin-top:32px}
+.svc-duo{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.svc-copy p{margin-top:20px;max-width:520px;font-size:17px;line-height:1.65;color:var(--ink-2)}
+.svc-copy .page-lead{margin:24px 0 0;max-width:520px}
+.svc-copy p:first-of-type{margin-top:28px}
+.svc-compare{display:grid;gap:16px}
+.cmp{background:var(--card);border:1px solid var(--line-strong);border-radius:24px;padding:28px 28px 16px}
+.cmp.ours{background:var(--t2);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.cmp .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cmp h3{margin-top:12px;margin-bottom:12px;font:400 30px/1.1 var(--serif);letter-spacing:-.01em}
+.cmp ul{list-style:none;margin:0;padding:0}
+.cmp li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line-strong);font-size:15px;line-height:1.45;color:var(--ink)}
+.cmp .mk{flex:none;width:18px;text-align:center;color:var(--ink-2)}
+.svc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fmt{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line-strong);border-radius:24px;padding:28px;transition:transform .3s}
+.fmt:hover{transform:translateY(-6px)}
+.fmt.feat{background:var(--t2)}
+.fmt .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fmt .n{font:400 56px/1 var(--serif);letter-spacing:-.02em}
+.fmt .t{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right;padding-top:8px}
+.fmt h3{margin-top:0;padding-top:72px;min-height:calc(72px + 2.16em);font:400 30px/1.08 var(--serif);letter-spacing:-.01em}
+.fmt p{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.svc-band{background:var(--band);color:var(--on-band);padding:120px 0;margin-bottom:120px}
+.svc-band .eyebrow{color:var(--on-band-2)}
+.svc-band .svc-h2 em{color:var(--on-band-2)}
+.svc-band .page-lead{color:var(--on-band-2);margin:24px 0 0;max-width:460px}
+.svc-band .btn{margin-top:36px}
+.steps{border-bottom:1px solid #faf8f433}
+.step{display:grid;grid-template-columns:84px 1fr;gap:24px;align-items:baseline;padding:30px 0;border-top:1px solid #faf8f433}
+.step .sn{font:400 48px/1 var(--serif);color:var(--accent)}
+.step h3{font-size:22px;font-weight:500;letter-spacing:-.012em;color:var(--on-band)}
+.step p{margin-top:8px;max-width:460px;font-size:15px;line-height:1.55;color:var(--on-band-2)}
+.svc-proof{display:grid;grid-template-columns:1fr;gap:24px}
+.pq{text-align:left;position:relative;display:flex;flex-direction:column;margin:0;background:var(--card);border:1px solid var(--line-strong);border-radius:24px;padding:32px}
+.pq .stars{color:var(--ink);font-size:15px;letter-spacing:3px;line-height:1}
+.pq blockquote{margin:22px 0 0;font-size:16px;line-height:1.6;color:var(--ink);flex:1}
+.pq figcaption{margin-top:26px;padding-top:20px;border-top:1px solid var(--line-strong);display:flex;align-items:center;gap:14px}
+.pq .av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--band);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:16px}
+.pq .who{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;font-size:14px;color:var(--ink-2)}
+.pq .who strong{font-weight:600;color:var(--ink)}
+.pq.feat{background:var(--t1);padding:48px 56px}
+.pq.feat blockquote{font:400 clamp(26px,2.8vw,40px)/1.18 var(--serif);letter-spacing:-.01em;margin-top:28px;max-width:1040px}
+.pq-side{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.svc-pkg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc-pkg .pc .cap{font-size:14px}
+.svc-note{margin:40px auto 0;max-width:780px;text-align:center;font-size:18px;line-height:1.55;color:var(--ink-2)}
+.svc-note a{color:var(--ink);text-underline-offset:3px}
+.svc-related{padding:0 0 120px}
+.svc-related .cols{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.svc-related ul{list-style:none;margin:20px 0 0;padding:0;border-bottom:1px solid var(--line-strong)}
+.svc-related li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-top:1px solid var(--line-strong);font-size:17px;color:var(--ink);text-decoration:none;transition:padding .2s}
+.svc-related li a:hover{padding-left:8px}
+.svc-related li a span{color:var(--ink-2)}
+@media(max-width:1199px){.svc-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1023px){.svc-duo{grid-template-columns:1fr;gap:40px}.pq-side{grid-template-columns:1fr}.svc-pkg{grid-template-columns:1fr;max-width:520px;margin:0 auto}.svc-related .cols{grid-template-columns:1fr;gap:48px}.svc-band{padding:96px 0}}
+@media(max-width:767px){.svc-sec{padding-bottom:80px}.svc-head{margin-bottom:40px}.svc-band{padding:72px 0;margin-bottom:80px}.svc-related{padding-bottom:80px}.pq.feat{padding:28px 24px}.step{grid-template-columns:56px 1fr;gap:16px}.step .sn{font-size:40px}}
+@media(max-width:639px){.svc-cards{grid-template-columns:1fr}.fmt h3{padding-top:32px;min-height:0}.cmp{padding:24px 22px 12px}}
+
+.svc-page .cta-soft{padding:40px 0 80px}
+@media(max-width:1023px){.svc-page .cta-soft{padding:24px 0 64px}}
