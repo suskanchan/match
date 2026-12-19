@@ -1,0 +1,96 @@
+---
+import '~/assets/styles/liren.css';
+
+import { I18N } from 'astrowind:config';
+
+import CommonMeta from '~/components/common/CommonMeta.astro';
+import Favicons from '~/components/Favicons.astro';
+import Metadata from '~/components/common/Metadata.astro';
+import SiteVerification from '~/components/common/SiteVerification.astro';
+import Analytics from '~/components/common/Analytics.astro';
+
+import Header from '~/components/liren/Header.astro';
+import Footer from '~/components/liren/Footer.astro';
+
+import type { MetaData as MetaDataType } from '~/types';
+
+export interface Props {
+  metadata?: MetaDataType;
+  pageClass?: string;
+}
+
+const { metadata = {}, pageClass = '' } = Astro.props;
+const { language, textDirection } = I18N;
+---
+
+<!doctype html>
+<html lang={language} dir={textDirection} data-theme="light">
+  <head>
+    <CommonMeta />
+    <Favicons />
+    <script is:inline>
+      // Set the theme before first paint: saved choice, else the system preference.
+      (function () {
+        var r = document.documentElement;
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') r.dataset.theme = t;
+          else if (matchMedia('(prefers-color-scheme: dark)').matches) r.dataset.theme = 'dark';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" href="/fonts/liren/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/liren/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+    <Metadata {...metadata} />
+    <SiteVerification />
+    <Analytics />
+    <slot name="head" />
+  </head>
+
+  <body class={pageClass}>
+    <Header />
+    <slot />
+    <Footer />
+
+    <script>
+      const root = document.documentElement;
+
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+
+      const mm = document.getElementById('mm');
+      const toggleMenu = (open: boolean) => {
+        mm?.classList.toggle('open', open);
+        mm?.setAttribute('aria-hidden', String(!open));
+      };
+      document.getElementById('burger')?.addEventListener('click', () => toggleMenu(true));
+      document.getElementById('mmx')?.addEventListener('click', () => toggleMenu(false));
+      mm?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+
+      // Reveal-on-scroll
+      const els = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach((e) => io.observe(e));
+      } else {
+        els.forEach((e) => e.classList.add('in'));
+      }
+    </script>
+  </body>
+</html>

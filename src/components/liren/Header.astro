@@ -1,0 +1,22 @@
+---
+import LirenLogo from './LirenLogo.astro';
+---
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Top League Technologies, home"><LirenLogo /></a>
+    <nav class="links" aria-label="Primary">
+      <a href="/#method">Services</a><a href="/#proof">Our work</a><a href="/#plans">Plans</a><a href="/about-us/">About</a><a href="/blog/">Blog</a>
+    </nav>
+    <div class="navr">
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"></path></svg></button>
+      <a class="cta-nav" href="/contact/"><i></i>Free consultation</a>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+<div class="mm" id="mm" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center"><a class="logo" href="/" aria-label="Top League Technologies, home"><LirenLogo /></a><button class="icon-btn" id="mmx" type="button" aria-label="Close menu">✕</button></div>
+  <ul><li><a href="/#method"><span>01</span>Services</a></li><li><a href="/#proof"><span>02</span>Our work</a></li><li><a href="/#plans"><span>03</span>Plans</a></li><li><a href="/about-us/"><span>04</span>About</a></li><li><a href="/blog/"><span>05</span>Blog</a></li></ul>
+  <a class="cta-card" href="/contact/"><span>Free consultation</span><span class="btn-accent" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:16px">↗</span></a>
+</div>
+

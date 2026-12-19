@@ -1,0 +1,35 @@
+---
+import { APP_BLOG } from 'astrowind:config';
+
+import { getRelatedPosts } from '~/utils/blog';
+import BlogList from '~/components/blog/List.astro';
+import type { Post } from '~/types';
+import { getBlogPermalink } from '~/utils/permalinks';
+
+export interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+
+const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
+---
+
+{
+  APP_BLOG.isRelatedPostsEnabled && relatedPosts.length > 0 ? (
+    <section class="sx-section sx-alt">
+      <div class="sx-wrap">
+        <div class="sx-head">
+          <div class="sx-kicker sx-reveal">Keep reading</div>
+          <h2 class="sx-h2 sx-reveal">Related posts</h2>
+        </div>
+        <BlogList posts={relatedPosts} />
+        <div class="sx-related-more">
+          <a class="sx-btn sx-btn-dark" href={getBlogPermalink()}>
+            View all posts <i>↗</i>
+          </a>
+        </div>
+      </div>
+    </section>
+  ) : null
+}

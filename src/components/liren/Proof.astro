@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import purbaghatShot from '~/assets/images/work/purbaghat-masala.webp';
+import decyphrShot from '~/assets/images/work/decyphr.webp';
+---
+<section class="sec proof" id="proof">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow rv">What it looks like</div><h2 class="serif big rv" style="margin-top: 20px; max-width: 760px;">Websites we’ve built, <em>and look after.</em></h2></div>
+    </div>
+    <ul class="facts-m" aria-label="Top League in numbers">
+      <li><b>16</b>years running Top League</li><li><b>30+</b>websites built recently</li><li><b>20</b>websites currently maintained</li><li><b>10</b>countries with clients served</li>
+    </ul>
+    <div class="wk">
+      <a class="wc rv" href="https://asnagrofoods.com/" target="_blank" rel="noopener"><div class="pv"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><Image src={purbaghatShot} alt="Purbaghat Masala website home page" widths={[640, 960, 1280]} sizes="(min-width: 900px) 600px, 92vw" loading="lazy" /></div></div><div class="m"><div><h3>Purbaghat Masala</h3><span class="kind">Custom WordPress child theme</span><p>We built a custom child theme and worked page by page on imagery and colour palette to match the brand.</p></div><span class="go">Visit site ↗</span></div></a>
+      <a class="wc rv" href="https://decyphr.com/" target="_blank" rel="noopener"><div class="pv"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><Image src={decyphrShot} alt="Decyphr website home page" widths={[640, 960, 1280]} sizes="(min-width: 900px) 600px, 92vw" loading="lazy" /></div></div><div class="m"><div><h3>Decyphr</h3><span class="kind">IT consultancy website</span><p>After a requirements analysis, we built a site focused on speed and performance, and we look after the whole digital presence.</p></div><span class="go">Visit site ↗</span></div></a>
+    </div>
+    <div class="tm">
+      <figure class="q main rv">
+        <div class="top"><span class="av">UD</span><span><b>Prof. Uday Damodaran</b><small>Faculty, IIM Udaipur</small></span></div>
+        <blockquote style="margin:0"><p>Over the last six years, Top League have exceeded my expectations and delighted me with their personalized service in maintaining my professional and other websites.</p></blockquote>
+      </figure>
+      <div class="col">
+        <figure class="q sm rv"><blockquote style="margin:0"><p>I've been incredibly impressed with Top League’s website development services. They were affordable, professional, and delivered exactly what I needed.</p></blockquote><div class="top"><span class="av">AN</span><span><b>Arup Nayak</b><small>Founder, Purbaghat Masala</small></span></div></figure>
+        <figure class="q sm rv"><blockquote style="margin:0"><p>Collaborating with Top League has been an enjoyable experience. Their web development services are exceptional, providing a smooth and aesthetically impressive website that surpassed our expectations.</p></blockquote><div class="top"><span class="av">DR</span><span><b>Dipan Rout</b><small>Founder, Decyphr Pvt Ltd</small></span></div></figure>
+      </div>
+    </div>
+  </div>
+</section>

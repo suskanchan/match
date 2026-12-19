@@ -1,0 +1,80 @@
+
+---
+import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+import { blogCategoryRobots, getStaticPathsBlogCategory } from '~/utils/blog';
+
+import SxBlogShell from '~/components/sx/SxBlogShell.astro';
+import SxBlogHero from '~/components/sx/SxBlogHero.astro';
+import BlogList from '~/components/blog/List.astro';
+import Pagination from '~/components/blog/Pagination.astro';
+import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
+
+export const prerender = true;
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return await getStaticPathsBlogCategory({ paginate });
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths> & {
+  category: Record<string, string>;
+};
+
+const { page, category } = Astro.props as Props;
+
+const currentPage = page.currentPage ?? 1;
+
+const breadcrumbs = [
+  { text: 'Home', href: getPermalink('/') },
+  { text: 'Blog', href: getBlogPermalink() },
+  { text: 'Categories', href: getPermalink('/categories') },
+  ...(currentPage > 1
+    ? [
+        {
+          text: category.title,
+          href: getPermalink(category.slug, 'category'),
+        },
+        { text: `Page ${currentPage}` },
+      ]
+    : [{ text: category.title }]),
+];
+
+const categoryDescriptions: Record<string, string> = {
+  'Content Marketing':
+    'Planning and strategy for small-business content: blog ideas, editorial calendars, useful formats and ways to measure results.',
+  'Content Writing':
+    'Guidance on writing useful web content, from research and structure to editing, clarity and audience-focused articles.',
+  Copywriting:
+    'Advice on website copy, headlines, product messaging and calls to action that help turn readers into enquiries.',
+  SEO: 'Practical SEO guidance for small businesses, covering keywords, local search, technical basics and useful content.',
+  Website:
+    'Guides to website planning, landing pages, usability and improvements that help small-business sites work better.',
+  WordPress:
+    'WordPress guidance for business websites, including plugins, hosting, security, performance and maintenance.',
+};
+
+const metadata = {
+  title: `Category '${category.title}'${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  description:
+    categoryDescriptions[category.title] ??
+    `Explore ${category.title} articles from Top League Technologies, with practical guidance for small businesses.`,
+  robots: {
+    index: blogCategoryRobots?.index,
+    follow: blogCategoryRobots?.follow,
+  },
+};
+---
+
+<SxBlogShell metadata={metadata}>
+  <SxBlogHero
+    pill="Category"
+    title={category.title}
+    crumbs={breadcrumbs}
+  />
+
+  <section class="sx-section">
+    <div class="sx-wrap">
+      <BlogList posts={page.data} />
+      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+    </div>
+  </section>
+</SxBlogShell>

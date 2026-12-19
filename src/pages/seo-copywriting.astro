@@ -1,0 +1,815 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+
+const metadata = {
+  title: 'SEO Copywriting Services',
+  description:
+    'SEO copywriting for business websites: clear, persuasive page copy that communicates your value, answers customer questions and encourages enquiries.',
+};
+
+const enquiryLink = '/contact/';
+
+const stats = [
+  { n: '2006', l: 'industry experience since', count: false },
+  { n: '2010', l: 'Top League established', count: false },
+  { n: 300, l: 'words per page, up to' },
+  { n: 4, l: 'kinds of page we write' },
+];
+
+const steps = [
+  { dot: '1', k: 'STEP 01', t: 'Understand your business', d: 'We learn about your business, audience, offerings and objectives.' },
+  { dot: '2', k: 'STEP 02', t: 'Find the right message', d: 'We identify your selling points, customer concerns and the messages your website needs to communicate.' },
+  { dot: '3', k: 'STEP 03', t: 'Write persuasive copy', d: 'We develop clear, engaging content with meaningful headlines, natural keyword integration and purposeful calls to action.' },
+  { dot: '4', k: 'STEP 04', t: 'Review and refine', d: 'We polish the copy, incorporate agreed feedback and deliver content ready for your website.' },
+];
+
+const whys = [
+  { icon: 'tabler:clock', t: 'Industry experience since 2006', d: 'We’ve been working with business content since 2006. Top League Technologies was established in 2010.' },
+  { icon: 'tabler:target', t: 'Persuasion with SEO awareness', d: 'We write for people first while keeping search intent and on-page SEO considerations in mind.' },
+  { icon: 'tabler:message-circle', t: 'Your business, your voice', d: 'We understand your offerings and communicate them in a way that reflects your brand.' },
+  { icon: 'tabler:users', t: 'A hands-on team', d: 'Work directly with an experienced, approachable team instead of being another order in a content production pipeline.' },
+];
+
+const plans = [
+  {
+    k: 'Basic', t: 'For a smaller website', price: '$299', li: ['5 website pages', 'Up to 300 words per page', '5 business days'],
+    cta: 'Discuss this package', href: '/contact/',
+  },
+  {
+    k: 'Standard', t: 'For a growing website', price: '$449', li: ['10 website pages', 'Up to 300 words per page', '10 business days'],
+    cta: 'Discuss this package', href: '/contact/', feat: true, badge: 'Popular',
+  },
+  {
+    k: 'Premium', t: 'For a larger website', price: '$599', li: ['20 website pages', 'Up to 300 words per page', '20 business days'],
+    cta: 'Discuss this package', href: '/contact/',
+  },
+];
+
+const marquee = ['Message', 'Clarity', 'Persuasion', 'Search', 'Action'].join(' ✦ ') + ' ✦ ';
+---
+
+<Layout metadata={metadata} pageClass="product-description-page">
+
+  <script is:inline>
+    document.documentElement.classList.add('sx-js');
+    // Safety net: if the page script ever fails to start, show everything.
+    setTimeout(function () {
+      if (!document.querySelector('.sx-page[data-sx-ready]')) document.documentElement.classList.remove('sx-js');
+    }, 4000);
+  </script>
+
+  <div class="sx-page">
+    <div class="sx-progress" aria-hidden="true"><span></span></div>
+
+    <!-- 1. HERO -->
+    <section class="sx-hero">
+      <div class="sx-wrap sx-hero-grid">
+        <div class="sx-hero-copy">
+          <div class="sx-pill"><span class="sx-dot"></span> SEO copywriting</div>
+
+          <h1>
+            Website copy that
+            <span>moves people.</span>
+          </h1>
+
+          <p>Website copy that connects with your audience, communicates your value and encourages action.</p>
+
+          <div class="sx-actions">
+            <a class="sx-btn sx-btn-primary" href="#packages">Explore packages <i>↗</i></a>
+            <a class="sx-btn sx-btn-ghost" href="#process">See how we work <i>↓</i></a>
+          </div>
+
+          <div class="sx-note">Industry experience since 2006 · Top League established in 2010</div>
+        </div>
+
+        <div
+          class="sx-stage"
+          role="img"
+          aria-label="Illustration: a website page with a meaningful headline, supporting copy and a clear call to action."
+        >
+          <div class="sx-win">
+            <div class="sx-win-bar"><i></i><i></i><i></i><span>yourwebsite.com</span></div>
+            <div class="sx-win-body">
+              <div class="sx-row">
+                <span class="sx-sk w20"></span>
+                <span class="sx-sk w10" style="margin-left:auto;width:12%"></span>
+                <span class="sx-sk" style="width:12%"></span>
+                <span class="sx-sk" style="width:12%"></span>
+              </div>
+              <span class="sx-sk is-h w90 sx-hl" style="--hd:0s;margin-top:14px"></span>
+              <span class="sx-sk is-h w60"></span>
+              <span class="sx-sk w80"></span>
+              <span class="sx-sk w70"></span>
+              <span class="sx-sk is-btn sx-hl" style="--hd:6s;margin-top:4px"></span>
+              <div class="sx-cols" style="--c:3;margin-top:10px">
+                <div class="sx-box sx-hl" style="--hd:3s"><span class="sx-sk is-hot w50"></span><span class="sx-sk w90"></span><span class="sx-sk w70"></span></div>
+                <div class="sx-box"><span class="sx-sk is-hot w50"></span><span class="sx-sk w90"></span><span class="sx-sk w70"></span></div>
+                <div class="sx-box"><span class="sx-sk is-hot w50"></span><span class="sx-sk w90"></span><span class="sx-sk w70"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <span class="sx-pin" style="right:-2%;top:12%"><b>1</b> Meaningful headline</span>
+          <span class="sx-pin" style="left:-2%;top:52%"><b>2</b> Natural keywords</span>
+          <span class="sx-pin" style="right:-2%;bottom:30%"><b>3</b> Purposeful call to action</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NUMBERS -->
+    <section class="sx-proof">
+      <div class="sx-wrap sx-proof-grid">
+        <div class="sx-proof-lead sx-reveal">Words matter.<br />Experience makes a difference.</div>
+        <div class="sx-stats">
+          {stats.map((s, i) => (
+            <div class="sx-stat sx-reveal" style={`--d:${i * 0.08}s`}>
+              <div class="sx-num">
+                {s.count === false ? <span>{s.n}</span> : <span data-sx-count={s.n}>{s.n}</span>}
+              </div>
+              <div class="sx-stat-l">{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE MESSAGE MATTERS -->
+    <section class="sx-section" id="story">
+      <div class="sx-wrap sx-two">
+        <div class="sx-copy">
+          <div class="sx-kicker sx-reveal">The message matters</div>
+          <h2 class="sx-h2 sx-reveal" style="max-width:none">Visitors are landing on your website. Are your words giving them a reason to stay?</h2>
+          <p class="sx-reveal">
+            Your website might have a great design, a useful product and a competitive offer. But if
+            your message doesn't connect with visitors, you could be losing potential customers.
+          </p>
+          <p class="sx-reveal">
+            Confusing headlines, generic descriptions and weak calls to action make it harder for
+            people to understand why they should choose you.
+          </p>
+          <p class="sx-reveal">
+            <strong>We help you get your message across.</strong> We combine persuasive writing with
+            SEO-aware content structure to make your website clearer, more relevant and more compelling.
+          </p>
+        </div>
+
+        <div class="sx-win sx-watch sx-reveal" role="img" aria-label="Illustration: a funnel that narrows at each point where copy fails to connect with visitors.">
+          <div class="sx-funnel">
+            <div class="sx-fbar" style="--w:100%">Visitors land on your website</div>
+            <div class="sx-fbar" style="--w:80%;--d:.15s">A headline that makes sense</div>
+            <div class="sx-fbar" style="--w:62%;--d:.3s">Copy that connects</div>
+            <div class="sx-fbar" style="--w:46%;--d:.45s">A clear call to action</div>
+          </div>
+          <div class="sx-dots-cap">
+            <span>Confusing headlines</span>
+            <span>Generic descriptions</span>
+            <span>Weak calls to action</span>
+          </div>
+          <div class="sx-dots-cap" style="padding-top:0"><div>Where visitors drop off. Illustration, not real data.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHAT WE WRITE -->
+    <section class="sx-section sx-alt" id="included">
+      <div class="sx-wrap">
+        <div class="sx-head">
+          <div class="sx-kicker sx-reveal">What we write</div>
+          <h2 class="sx-h2 sx-reveal">Every page has a purpose. Your copy should reflect it.</h2>
+          <p class="sx-lead sx-reveal">
+            Website copy shaped around what each page needs to communicate—and what you want visitors to do next.
+          </p>
+        </div>
+
+        <div class="sx-bento">
+
+          <article class="sx-card sx-glow sx-reveal sx-b6">
+            <div class="sx-viz is-stack" aria-hidden="true">
+              <span class="sx-sk is-h w70"></span>
+              <span class="sx-sk w90"></span>
+              <span class="sx-sk is-btn" style="width:90px;height:24px"></span>
+              <div class="sx-cols" style="--c:3">
+                <div class="sx-box"><span class="sx-sk is-hot w50"></span><span class="sx-sk w90"></span></div>
+                <div class="sx-box"><span class="sx-sk is-hot w50"></span><span class="sx-sk w90"></span></div>
+                <div class="sx-box"><span class="sx-sk is-hot w50"></span><span class="sx-sk w90"></span></div>
+              </div>
+            </div>
+            <div class="sx-card-k">01 — Homepage</div>
+            <h3>Homepage copy</h3>
+            <p>Communicate what your business does, who it serves and why visitors should care.</p>
+          </article>
+
+          <article class="sx-card sx-glow sx-reveal sx-b6" style="--d:.08s">
+            <div class="sx-viz is-stack" aria-hidden="true">
+              <div class="sx-cols" style="--c:2">
+                <div class="sx-box" style="border:0;background:none;padding:0"><span class="sx-sk is-h w80"></span><span class="sx-sk w90"></span><span class="sx-sk w70"></span><span class="sx-sk w90"></span></div>
+                <div class="sx-box"><div class="sx-stepmini"><b>✓</b><span></span></div><div class="sx-stepmini"><b>✓</b><span></span></div><div class="sx-stepmini"><b>✓</b><span></span></div></div>
+              </div>
+            </div>
+            <div class="sx-card-k">02 — Services</div>
+            <h3>Service page copy</h3>
+            <p>Explain your services, highlight their benefits and encourage potential customers to get in touch.</p>
+          </article>
+
+          <article class="sx-card sx-glow sx-reveal sx-b6">
+            <div class="sx-viz is-stack" aria-hidden="true" style="justify-items:center">
+              <span class="sx-sk is-h w60"></span>
+              <span class="sx-sk w80"></span>
+              <span class="sx-sk w70"></span>
+              <span class="sx-sk is-btn"></span>
+            </div>
+            <div class="sx-card-k">03 — Landing pages</div>
+            <h3>Landing page copy</h3>
+            <p>Build focused messages around a particular offer, campaign or audience.</p>
+          </article>
+
+          <article class="sx-card sx-glow sx-reveal sx-b6" style="--d:.08s">
+            <div class="sx-viz is-stack" aria-hidden="true">
+              <div class="sx-row"><span class="sx-sk is-av is-hot"></span><div style="flex:1;display:grid;gap:8px"><span class="sx-sk w50"></span><span class="sx-sk w30"></span></div></div>
+              <span class="sx-sk w90"></span>
+              <span class="sx-sk w80"></span>
+              <span class="sx-sk w60"></span>
+            </div>
+            <div class="sx-card-k">04 — About Us</div>
+            <h3>About Us pages</h3>
+            <p>Tell your business story, communicate your values and give visitors reasons to trust you.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR APPROACH -->
+    <section class="sx-section sx-night" id="process">
+      <div class="sx-wrap">
+        <div class="sx-head">
+          <div class="sx-kicker sx-reveal">Our approach</div>
+          <h2 class="sx-h2 sx-reveal">Good copy doesn't happen by accident.</h2>
+          <p class="sx-lead sx-reveal">
+            A straightforward process that turns what you know about your business into a clear message for your customers.
+          </p>
+        </div>
+
+        <ol class="sx-tl sx-watch" style={`--n:${steps.length}`}>
+          {steps.map((s) => (
+            <li>
+              <span class="sx-tl-dot">{s.dot}</span>
+              <div class="sx-tl-k">{s.k}</div>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. WHY TOP LEAGUE -->
+    <section class="sx-section" id="why">
+      <div class="sx-wrap">
+        <div class="sx-head">
+          <div class="sx-kicker sx-reveal">Why Top League</div>
+          <h2 class="sx-h2 sx-reveal">Words matter. Experience makes a difference.</h2>
+          <p class="sx-lead sx-reveal">
+            Thoughtful copy, a practical understanding of SEO and a team that takes the time to understand your business.
+          </p>
+        </div>
+
+        <div class="sx-bento">
+          {whys.map((w, i) => (
+            <article class="sx-card sx-glow sx-reveal sx-b6" style={`--d:${(i % 2) * 0.08}s`}>
+              <span class="sx-ico" style="margin:6px 0 18px"><Icon name={w.icon} class="h-5 w-5" /></span>
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLIENT FEEDBACK -->
+    <section class="sx-section sx-alt" id="proof">
+      <div class="sx-wrap sx-two">
+        <div>
+          <div class="sx-kicker sx-reveal">Client feedback</div>
+          <blockquote class="sx-bigq sx-reveal">They followed our direction very closely.</blockquote>
+          <div class="sx-person sx-reveal">
+            <span class="sx-av" aria-hidden="true">JH</span>
+            <div class="sx-who"><b>Jason Hamblin</b><span>Senior Executive, L2T Media</span></div>
+          </div>
+        </div>
+
+        <article class="sx-quote sx-reveal" style="--d:.1s">
+          <div class="sx-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>
+            “Top League did a great job writing content for our website. They followed our direction very
+            closely and were readily available for every stage of the project. I would highly recommend
+            their writing skills and will be utilizing their services again. Great Job!”
+          </p>
+          <div class="sx-person">
+            <span class="sx-av" aria-hidden="true">JH</span>
+            <div class="sx-who"><b>Jason Hamblin</b><span>Senior Executive, L2T Media</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. PACKAGES -->
+    <section class="sx-section" id="packages">
+      <div class="sx-wrap">
+        <div class="sx-head">
+          <div class="sx-kicker sx-reveal">Copywriting packages</div>
+          <h2 class="sx-h2 sx-reveal">Professional website copy. Straightforward packages.</h2>
+          <p class="sx-lead sx-reveal">Each page includes up to 300 words of website copy. Choose the package that fits your website.</p>
+        </div>
+
+        <div class="sx-paths">
+          {plans.map((p, i) => (
+            <article class={`sx-path sx-glow sx-reveal${p.feat ? ' is-feat' : ''}`} style={`--d:${i * 0.1}s`}>
+              <span class="sx-path-n" aria-hidden="true">0{i + 1}</span>
+              {p.badge && <span class="sx-badge">{p.badge}</span>}
+              <div class="sx-card-k">{p.k}</div>
+              <h3>{p.t}</h3>
+              <div class="sx-price">{p.price}</div>
+              <ul>{p.li.map((t) => <li><span class="sx-tick">✓</span>{t}</li>)}</ul>
+              <a class={`sx-btn ${p.feat ? 'sx-btn-primary' : 'sx-btn-dark'}`} href={p.href}>{p.cta} <i>↗</i></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MARQUEE -->
+    <div class="sx-marquee" aria-hidden="true">
+      <div class="sx-marquee-track">
+        <span>{marquee}</span>
+        <span>{marquee}</span>
+        <span>{marquee}</span>
+        <span>{marquee}</span>
+      </div>
+    </div>
+
+    <!-- 10. CTA -->
+    <section class="sx-cta" id="contact">
+      <div class="sx-wrap">
+        <div class="sx-cta-card sx-reveal">
+          <div>
+            <div class="sx-kicker sx-kicker-lime">Let's talk</div>
+            <h2>Your website deserves better words.</h2>
+            <p>Let's make your message clearer, your value easier to understand and your website more persuasive.</p>
+          </div>
+          <a class="sx-btn sx-btn-primary sx-btn-lg" href={enquiryLink}>Discuss your project <i>↗</i></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+    <div class="sx-page">
+    <section class="sx-section" aria-labelledby="related-reading">
+      <div class="sx-wrap">
+        <div class="sx-head">
+          <div class="sx-kicker">Useful resources</div>
+          <h2 class="sx-h2" id="related-reading">Related reading</h2>
+        </div>
+        <ul style="display:flex;flex-wrap:wrap;gap:12px 24px;list-style:none;padding:0;margin:0">
+          <li><a href="/copywriting-cliches-kill-your-conversion-rate/" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">Copywriting that converts</a></li>
+          <li><a href="/product-descriptions-that-sell/" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">How to write product descriptions that sell</a></li>
+          <li><a href="/content-marketing-guide/" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">Content marketing for small businesses</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sx-section sx-alt" aria-labelledby="related-services">
+      <div class="sx-wrap">
+        <div class="sx-head">
+          <div class="sx-kicker">Explore more</div>
+          <h2 class="sx-h2" id="related-services">Related services</h2>
+        </div>
+        <ul style="display:flex;flex-wrap:wrap;gap:12px 24px;list-style:none;padding:0;margin:0">
+          <li><a href="/seo-services/" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">SEO services</a></li>
+          <li><a href="/seo-article-writing/" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">SEO article writing</a></li>
+          <li><a href="/product-description-writing/" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">Product descriptions</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style is:global>
+.sx-page {
+    --bg: #fff; --alt: #f1f4f2; --ink: #16202a; --muted: #566470; --line: #dfe5e8; --card: #fff;
+    --red: #b34a43; --green: #1f5f55; --lime: #d9ff43; --night: #17242b; --night-2: #0f1a1f;
+    color: var(--ink); background: var(--bg); overflow-x: clip; position: relative;
+  }
+.dark .sx-page {
+    --bg: #1e293b; --alt: #172033; --ink: #f8fafc; --muted: #cbd5e1; --line: #334155; --card: #243247;
+  }
+.sx-page p { color: var(--muted); }
+.sx-page .sx-wrap { max-width: 1180px; margin-inline: auto; padding-inline: 20px; }
+.sx-page .sx-section { padding: clamp(72px, 9vw, 120px) 0; background: var(--bg); position: relative; }
+.sx-page .sx-alt { background: var(--alt); border-block: 1px solid var(--line); }
+.sx-page .sx-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; pointer-events: none; }
+.sx-page .sx-progress span { display: block; height: 100%; background: var(--lime); transform: scaleX(0); transform-origin: 0 50%; }
+.sx-js .sx-page .sx-reveal:not(.is-in) { opacity: 0; transform: translateY(22px); }
+.sx-page .sx-reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0s); }
+.sx-page .sx-kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: 18px; }
+.sx-page .sx-kicker-lime { color: var(--lime); }
+.sx-page .sx-h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; margin: 0 0 20px; color: var(--ink); max-width: 16ch; }
+.sx-page .sx-head .sx-h2 { max-width: 20ch; }
+.sx-page .sx-lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; max-width: 46ch; margin: 0; }
+.sx-page .sx-head { margin-bottom: 56px; max-width: 760px; }
+.sx-page .sx-two { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
+.sx-page .sx-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 24px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    border: 1px solid transparent; line-height: 1.2; cursor: pointer;
+  }
+.sx-page .sx-btn i { font-style: normal; display: inline-block; transition: transform .25s ease; }
+.sx-page .sx-btn:hover i { transform: translate(3px, -3px); }
+.sx-page .sx-btn:hover { transform: translateY(-2px); }
+.sx-page .sx-btn-primary { background: var(--lime); color: #17242b; box-shadow: 0 10px 30px -10px rgba(217, 255, 67, .55); }
+.sx-page .sx-btn-primary:hover { box-shadow: 0 16px 36px -10px rgba(217, 255, 67, .75); }
+.sx-page .sx-btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .35); }
+.sx-page .sx-btn-ghost:hover { background: rgba(255, 255, 255, .08); }
+.sx-page .sx-btn-dark { background: #17242b; color: #fff; }
+.sx-page .sx-btn-dark:hover { background: #22343d; }
+.sx-page .sx-btn-lg { padding: 18px 30px; font-size: 16px; white-space: nowrap; }
+.sx-page .sx-hero {
+    position: relative; overflow: hidden; color: #fff; padding: 150px 0 90px;
+    background:
+      radial-gradient(900px 520px at 88% 8%, rgba(217, 255, 67, .13), transparent 60%),
+      radial-gradient(700px 520px at 0% 100%, rgba(179, 74, 67, .25), transparent 60%),
+      linear-gradient(120deg, #0f1a1f, #17242b 55%, #1f3038);
+  }
+.sx-page .sx-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse at 60% 40%, #000 10%, transparent 70%);
+  }
+.sx-page .sx-hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+.sx-page .sx-pill {
+    display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+    padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); margin-bottom: 28px;
+  }
+.sx-page .sx-dot { width: 8px; height: 8px; border-radius: 50%; background: #b9db1c; box-shadow: 0 0 0 0 rgba(185, 219, 28, .7); animation: sx-ping 2s infinite; }
+.sx-page .sx-hero h1 {
+    font-size: clamp(46px, 6.4vw, 92px); line-height: 1; letter-spacing: -.045em; margin: 0 0 26px; color: #fff; max-width: 11ch;
+  }
+.sx-page .sx-hero h1 span {
+    display: block; color: var(--lime);
+    background: linear-gradient(transparent 82%, rgba(217, 255, 67, .22) 82%); width: fit-content;
+  }
+.sx-page .sx-hero p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: rgba(255, 255, 255, .8); max-width: 34em; margin: 0 0 34px; }
+.sx-page .sx-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.sx-page .sx-note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); }
+.sx-page .sx-proof { background: #0f1a1f; color: #fff; padding: 64px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.sx-page .sx-proof-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 48px; align-items: center; }
+.sx-page .sx-proof-lead { font-size: clamp(24px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -.03em; font-weight: 700; font-family: 'Mona Bold', 'Mona Reg', sans-serif; }
+.sx-page .sx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.sx-page .sx-stat { border-left: 1px solid rgba(255, 255, 255, .16); padding-left: 18px; }
+.sx-page .sx-num { font-family: 'Mona Bold Pro Max', 'Mona Bold', sans-serif; font-size: clamp(38px, 4.4vw, 58px); line-height: 1; color: var(--lime); letter-spacing: -.04em; }
+.sx-page .sx-stat-l { margin-top: 10px; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .65); }
+.sx-page .sx-ico { flex: 0 0 auto; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(179, 74, 67, .12); color: var(--red); font-size: 20px; font-weight: 700; }
+.sx-page .sx-vs-new .sx-vs-k .sx-tick { display: none; }
+.sx-page .sx-tick { flex: 0 0 auto; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--lime); color: #17242b; font-size: 12px; font-weight: 900; }
+.sx-page .sx-bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+.sx-page .sx-card,
+.sx-page .sx-path {
+    position: relative; overflow: hidden; border-radius: 26px; padding: 22px 22px 30px; background: var(--card); border: 1px solid var(--line);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, opacity .7s ease;
+  }
+.sx-page .sx-card:hover,
+.sx-page .sx-path:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .45); }
+.sx-page .sx-glow::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; z-index: 0;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(217, 255, 67, .22), transparent 60%);
+  }
+.sx-page .sx-glow:hover::before { opacity: 1; }
+.sx-page .sx-card > *,
+.sx-page .sx-path > * { position: relative; z-index: 1; }
+.sx-page .sx-card-k { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 22px 0 8px; }
+.sx-page .sx-card h3 { font-size: 26px; line-height: 1.1; margin: 0 0 10px; color: var(--ink); }
+.sx-page .sx-card p { margin: 0; font-size: 16px; line-height: 1.55; }
+.sx-page .sx-viz { min-height: 190px; border-radius: 18px; background: linear-gradient(150deg, #0f1a1f, #17242b); padding: 22px; display: grid; place-items: center; color: #fff; overflow: hidden; position: relative; }
+.sx-page .sx-viz::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px); background-size: 16px 16px; }
+.sx-page .sx-viz > * { position: relative; z-index: 1; }
+.sx-page .sx-night { background: linear-gradient(150deg, #0f1a1f, #17242b 60%, #1a2d33); color: #fff; overflow: hidden; }
+.sx-page .sx-night::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse at 20% 50%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 20% 50%, #000, transparent 70%); }
+.sx-page .sx-night .sx-wrap { position: relative; }
+.sx-page .sx-night .sx-h2 { color: #fff; }
+.sx-page .sx-night .sx-lead { color: rgba(255, 255, 255, .75); }
+.sx-page .sx-night .sx-p-t { color: #fff; }
+.sx-page .sx-night .sx-p-d { color: rgba(255, 255, 255, .7); }
+.sx-page .sx-paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.sx-page .sx-path { display: flex; flex-direction: column; padding: 34px 30px; }
+.sx-page .sx-path-n { position: absolute !important; right: 20px; top: 6px; font-family: 'Mona Bold Pro Max', sans-serif; font-size: 96px; line-height: 1; letter-spacing: -.06em; color: var(--ink); opacity: .06; z-index: 0 !important; }
+.sx-page .sx-path .sx-card-k { margin-top: 0; }
+.sx-page .sx-path h3 { font-size: 27px; line-height: 1.1; margin: 0 0 10px; color: var(--ink); }
+.sx-page .sx-path p { margin: 0 0 22px; }
+.sx-page .sx-path ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+.sx-page .sx-path li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+.sx-page .sx-path .sx-tick { background: var(--green); color: #fff; }
+.sx-page .sx-path .sx-btn { margin-top: auto; align-self: flex-start; }
+.sx-page .sx-path.is-feat { background: linear-gradient(160deg, #101817, #17242b 70%, #1c3b37); border-color: #101817; box-shadow: 0 40px 80px -40px rgba(31, 95, 85, .8); transform: translateY(-14px); }
+.sx-page .sx-path.is-feat:hover { transform: translateY(-20px); }
+.sx-page .sx-path.is-feat h3,
+.sx-page .sx-path.is-feat li { color: #fff; }
+.sx-page .sx-path.is-feat p { color: rgba(255, 255, 255, .72); }
+.sx-page .sx-path.is-feat .sx-card-k { color: var(--lime); }
+.sx-page .sx-path.is-feat .sx-path-n { color: #fff; }
+.sx-page .sx-path.is-feat ul { border-color: rgba(255, 255, 255, .16); }
+.sx-page .sx-path.is-feat .sx-tick { background: var(--lime); color: #17242b; }
+.sx-page .sx-badge { align-self: flex-start; margin-bottom: 14px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; background: var(--lime); color: #17242b; }
+.sx-page .sx-marquee { background: var(--lime); color: #17242b; overflow: hidden; border-block: 1px solid rgba(23, 36, 43, .2); padding: 18px 0; white-space: nowrap; }
+.sx-page .sx-marquee-track { display: inline-flex; animation: sx-marquee 34s linear infinite; }
+.sx-page .sx-marquee span { font-family: 'Mona Bold Pro Max', 'Mona Bold', sans-serif; font-size: clamp(36px, 6vw, 76px); line-height: 1; letter-spacing: -.04em; text-transform: uppercase; padding-right: .4em; }
+.sx-page .sx-marquee:hover .sx-marquee-track { animation-play-state: paused; }
+.sx-page .sx-cta { background: var(--night); padding: clamp(60px, 8vw, 110px) 0; }
+.sx-page .sx-cta-card {
+    position: relative; overflow: hidden; border-radius: 32px; padding: clamp(34px, 6vw, 80px); color: #fff; display: grid; grid-template-columns: 1.5fr auto; gap: 40px; align-items: end;
+    background: radial-gradient(600px 300px at 100% 0%, rgba(217, 255, 67, .16), transparent 60%), #0f1a1f; border: 1px solid rgba(255, 255, 255, .1);
+  }
+.sx-page .sx-cta-card::after { content: ""; position: absolute; width: 360px; height: 360px; right: -100px; top: -130px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 0 0 60px rgba(255, 255, 255, .035), 0 0 0 120px rgba(255, 255, 255, .025); pointer-events: none; }
+.sx-page .sx-cta-card > * { position: relative; z-index: 1; }
+.sx-page .sx-cta h2 { font-size: clamp(40px, 6vw, 80px); line-height: .98; letter-spacing: -.05em; margin: 0 0 22px; color: #fff; max-width: 12ch; }
+.sx-page .sx-cta p { color: rgba(255, 255, 255, .75); font-size: 19px; line-height: 1.55; max-width: 34em; margin: 0; }
+@media (max-width: 980px) {
+.sx-page .sx-hero { padding: 120px 0 70px; }
+.sx-page .sx-hero-grid,
+.sx-page .sx-two,
+.sx-page .sx-two-loop,
+.sx-page .sx-proof-grid { grid-template-columns: 1fr; }
+.sx-page .sx-stats { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+.sx-page .sx-bento { grid-template-columns: 1fr; }
+.sx-page .sx-paths { grid-template-columns: 1fr; }
+.sx-page .sx-path.is-feat { transform: none; }
+.sx-page .sx-path.is-feat:hover { transform: translateY(-6px); }
+.sx-page .sx-cta-card { grid-template-columns: 1fr; align-items: start; }
+.sx-page .sx-h2,
+.sx-page .sx-head .sx-h2 { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+.sx-page *,
+.sx-page *::before,
+.sx-page *::after { animation: none !important; transition: none !important; }
+.sx-js .sx-page .sx-reveal:not(.is-in) { opacity: 1; transform: none; }
+}
+.sx-page section[id] { scroll-margin-top: 84px; }
+.sx-page .sx-night .sx-kicker { color: var(--lime); }
+.sx-page .sx-night .sx-bigq { color: #fff; }
+.sx-page .sx-night p { color: rgba(255, 255, 255, .74); }
+.sx-page .sx-b6 { grid-column: span 6; }
+.sx-page .sx-viz.is-stack { place-items: stretch; align-content: center; gap: 10px; text-align: left; }
+.sx-page .sx-viz.is-tall { min-height: 230px; }
+.sx-page .sx-stage { position: relative; width: 100%; max-width: 560px; margin-inline: auto; }
+.sx-page .sx-stage::before {
+  content: ""; position: absolute; inset: 6% -6% -4% -6%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(217, 255, 67, .2), transparent 72%); filter: blur(10px);
+}
+.sx-page .sx-stage > :not(.sx-pin) { position: relative; z-index: 1; }
+.sx-page .sx-stage svg { width: 100%; height: auto; display: block; overflow: visible; }
+.sx-page .sx-win {
+  background: linear-gradient(150deg, #0f1a1f, #17242b); border: 1px solid rgba(255, 255, 255, .14); border-radius: 22px;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .8); overflow: hidden; color: #fff;
+}
+.sx-page .sx-win-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.sx-page .sx-win-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .22); display: block; flex: none; }
+.sx-page .sx-win-bar span {
+  margin-left: 10px; flex: 1; min-width: 0; font-size: 12px; color: rgba(255, 255, 255, .62); background: rgba(255, 255, 255, .07);
+  border-radius: 999px; padding: 4px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sx-page .sx-win-body { padding: 22px; display: grid; gap: 12px; }
+.sx-page .sx-sk { display: block; height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .16); }
+.sx-page .sx-sk.is-h { height: 24px; border-radius: 8px; background: rgba(255, 255, 255, .92); }
+.sx-page .sx-sk.is-hot { background: var(--lime); }
+.sx-page .sx-sk.is-btn { height: 34px; width: 150px; border-radius: 999px; background: var(--lime); }
+.sx-page .sx-sk.is-img { height: 120px; border-radius: 14px; background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)); }
+.sx-page .sx-sk.is-av { width: 46px; height: 46px; border-radius: 50%; }
+.sx-page .sx-sk.w20 { width: 20%; }
+.sx-page .sx-sk.w30 { width: 30%; }
+.sx-page .sx-sk.w40 { width: 40%; }
+.sx-page .sx-sk.w50 { width: 50%; }
+.sx-page .sx-sk.w60 { width: 60%; }
+.sx-page .sx-sk.w70 { width: 70%; }
+.sx-page .sx-sk.w80 { width: 80%; }
+.sx-page .sx-sk.w90 { width: 90%; }
+.sx-page .sx-row { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
+.sx-page .sx-row > .sx-sk { flex: none; }
+.sx-page .sx-cols { display: grid; gap: 12px; grid-template-columns: repeat(var(--c, 2), 1fr); }
+.sx-page .sx-box { border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; padding: 14px; background: rgba(255, 255, 255, .04); display: grid; gap: 9px; align-content: start; }
+.sx-page .sx-hl { border-radius: 8px; animation: sx-hl 9s ease-in-out infinite; animation-delay: var(--hd, 0s); }
+.sx-page .sx-pin {
+  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 8px); font-size: 12.5px; font-weight: 700;
+  line-height: 1.2; color: #fff; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(15, 26, 31, .88); white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(6px); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .6);
+}
+.sx-page .sx-pin b { flex: none; min-width: 22px; height: 22px; border-radius: 999px; background: var(--lime); color: #17242b; display: grid; place-items: center; font-size: 11px; }
+.sx-page .sx-tl { --n: 4; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 26px; position: relative; }
+.sx-page .sx-tl::before { content: ""; position: absolute; left: 20px; right: 20px; top: 19px; height: 2px; background: var(--line); }
+.sx-page .sx-tl::after {
+  content: ""; position: absolute; left: 20px; top: 19px; height: 2px; width: calc(100% - 40px); background: var(--green);
+  transform-origin: 0 50%; transform: scaleX(1); transition: transform 1.8s cubic-bezier(.3, .6, .2, 1) .2s;
+}
+.dark .sx-page .sx-tl::after { background: var(--lime); }
+.sx-js .sx-page .sx-tl:not(.is-in)::after { transform: scaleX(0); }
+.sx-page .sx-tl > li { position: relative; padding-top: 64px; }
+.sx-page .sx-tl-dot {
+  position: absolute; top: 0; left: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; z-index: 1;
+  background: var(--bg); border: 2px solid var(--green); color: var(--green); font-weight: 800; font-size: 14px; font-family: 'Mona Bold Pro Max', 'Mona Bold', sans-serif;
+}
+.sx-page .sx-alt .sx-tl-dot { background: var(--alt); }
+.dark .sx-page .sx-tl-dot { color: var(--lime); border-color: var(--lime); }
+.sx-page .sx-tl > li.is-bad .sx-tl-dot { background: var(--red); border-color: var(--red); color: #fff; }
+.sx-page .sx-tl-k { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+.sx-page .sx-tl h3 { font-size: 22px; line-height: 1.15; margin: 0 0 8px; color: var(--ink); }
+.sx-page .sx-tl p { margin: 0; font-size: 15.5px; line-height: 1.55; max-width: 30ch; }
+.sx-page .sx-night .sx-tl::before { background: rgba(255, 255, 255, .18); }
+.sx-page .sx-night .sx-tl-dot { background: #17242b; color: var(--lime); border-color: var(--lime); }
+.sx-page .sx-night .sx-tl::after { background: var(--lime); }
+.sx-page .sx-night .sx-tl h3 { color: #fff; }
+.sx-page .sx-quote {
+  display: flex; flex-direction: column; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px;
+  transition: opacity .7s ease, transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+}
+.sx-page .sx-quote:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .45); }
+.sx-page .sx-stars { letter-spacing: .14em; font-size: 13px; color: var(--green); }
+.dark .sx-page .sx-stars { color: var(--lime); }
+.sx-page .sx-quote p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink); }
+.sx-page .sx-person { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px; }
+.sx-page .sx-av { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #17242b; color: var(--lime); font-weight: 800; font-size: 14px; }
+.sx-page .sx-who b { display: block; font-size: 14px; line-height: 1.3; color: var(--ink); }
+.sx-page .sx-who span { display: block; font-size: 13px; line-height: 1.3; color: var(--muted); }
+.sx-page .sx-bigq { font-family: 'Mona Bold', 'Mona Reg', sans-serif; font-size: clamp(26px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -.035em; color: var(--ink); margin: 0 0 24px; }
+.sx-page .sx-bigq::before { content: "\201C"; display: block; font-size: 2.2em; line-height: .6; height: .5em; color: var(--red); margin-bottom: .1em; }
+.sx-page .sx-night .sx-bigq::before { color: var(--lime); }
+.sx-page .sx-night .sx-who b { color: #fff; }
+.sx-page .sx-night .sx-who span { color: rgba(255, 255, 255, .65); }
+.sx-page .sx-night .sx-quote { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); }
+.sx-page .sx-night .sx-quote p, .sx-page .sx-night .sx-quote .sx-quote-t { color: #fff; }
+.sx-page .sx-copy p { margin: 0 0 18px; font-size: 17px; line-height: 1.75; max-width: 60ch; }
+.sx-page .sx-copy p strong { color: var(--ink); }
+.sx-page .sx-night .sx-copy p strong { color: var(--lime); }
+.sx-page .sx-funnel { display: grid; gap: 10px; padding: 26px; }
+.sx-page .sx-fbar {
+  height: 54px; border-radius: 14px; display: flex; align-items: center; padding: 0 18px; font-weight: 800; font-size: 14px; color: #17242b; margin-inline: auto;
+  background: linear-gradient(90deg, var(--lime), #9cc9bd); width: var(--w, 100%); transition: width 1.3s cubic-bezier(.3, .6, .2, 1); transition-delay: var(--d, 0s);
+}
+.sx-js .sx-page .sx-watch:not(.is-in) .sx-fbar { width: 100%; }
+.sx-page .sx-fbar.is-lost { background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .8); }
+.sx-js .sx-page .sx-watch:not(.is-in) .sx-dots i.is-hot { background: rgba(255, 255, 255, .12); box-shadow: none; }
+.sx-page .sx-dots-cap { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0 26px 24px; font-size: 13px; color: rgba(255, 255, 255, .72); }
+.sx-page .sx-dots-cap span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: rgba(255, 255, 255, .2); margin-right: 8px; vertical-align: -1px; }
+.sx-page .sx-dots-cap span.is-hot::before { background: var(--lime); }
+.sx-js .sx-page .sx-watch:not(.is-in) .sx-bub { opacity: 0; transform: translateY(10px); }
+.sx-page .sx-viz svg { width: 100%; height: auto; max-width: 280px; overflow: visible; }
+.sx-js .sx-page .sx-watch:not(.is-in) .sx-bar { transform: scaleY(.04); }
+.sx-page .sx-stepmini { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #fff; }
+.sx-page .sx-stepmini b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: #17242b; font-size: 12px; }
+.sx-page .sx-stepmini span { flex: 1; height: 8px; border-radius: 6px; background: rgba(255, 255, 255, .16); }
+.sx-page .sx-tile .sx-sk.is-img { height: 46px; }
+.sx-page .sx-stack .sx-box { position: absolute; width: 74%; left: calc(var(--k, 0) * 10%); top: calc(var(--k, 0) * 16px); background: #1d3037; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .7); }
+.sx-page .sx-stack .sx-box.is-top { background: #1f5f55; border-color: rgba(217, 255, 67, .5); }
+.sx-page .sx-price { font-family: 'Mona Bold Pro Max', 'Mona Bold', sans-serif; font-size: 46px; line-height: 1; letter-spacing: -.05em; color: var(--ink); margin: 0 0 6px; }
+.sx-page .sx-path.is-feat .sx-price { color: #fff; }
+.sx-page .sx-path.is-feat .sx-per { color: rgba(255, 255, 255, .66); }
+.sx-page .sx-stats.is-text .sx-num { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.1; }
+@media (max-width: 980px) {
+.sx-page .sx-b4, .sx-page .sx-b6, .sx-page .sx-b12 { grid-column: auto; }
+.sx-page .sx-quote { scroll-snap-align: start; }
+.sx-page .sx-stage { max-width: 480px; }
+}
+@media (max-width: 850px) {
+.sx-page .sx-tl { grid-template-columns: 1fr; gap: 30px; }
+.sx-page .sx-tl::before { left: 19px; right: auto; top: 20px; bottom: 20px; width: 2px; height: auto; }
+.sx-page .sx-tl::after { left: 19px; top: 20px; width: 2px; height: calc(100% - 40px); transform-origin: 50% 0; transform: scaleY(1); }
+.sx-js .sx-page .sx-tl:not(.is-in)::after { transform: scaleY(0); }
+.sx-page .sx-tl > li { padding: 4px 0 0 64px; min-height: 40px; }
+.sx-page .sx-tl p { max-width: none; }
+}
+@media (max-width: 700px) {
+.sx-page .sx-pin { font-size: 11px; padding: 5px 10px 5px 5px; }
+.sx-page .sx-pin b { min-width: 18px; height: 18px; font-size: 10px; }
+.sx-page .sx-win-body { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.sx-js .sx-page .sx-watch:not(.is-in) .sx-bub,
+  .sx-js .sx-page .sx-watch:not(.is-in) .sx-bar { opacity: 1; transform: none; }
+}
+@keyframes sx-ping { 70% { box-shadow: 0 0 0 10px rgba(185, 219, 28, 0); } 100% { box-shadow: 0 0 0 0 rgba(185, 219, 28, 0); } }
+@keyframes sx-marquee { to { transform: translateX(-50%); } }
+@keyframes sx-hl { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 255, 67, 0); } 6%, 22% { box-shadow: 0 0 0 3px rgba(217, 255, 67, .85), 0 0 24px rgba(217, 255, 67, .35); } 30% { box-shadow: 0 0 0 0 rgba(217, 255, 67, 0); } }
+
+/* Outline icons must stay outlines (tailwind.css fills every path in dark mode) */
+.sx-page .sx-ico svg path { fill: none; }
+</style>
+
+<script>
+  function init() {
+    const root = document.querySelector<HTMLElement>('.sx-page');
+    if (!root || root.dataset.sxReady) return;
+    root.dataset.sxReady = '1';
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add('sx-js');
+
+    // Reveal on scroll, plus "watch" blocks that start their own animations
+    const targets = root.querySelectorAll<HTMLElement>('.sx-reveal, .sx-watch');
+    if (reduce || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.18, rootMargin: '0px 0px -6% 0px' },
+      );
+      targets.forEach((el) => io.observe(el));
+    }
+
+    // Count-up numbers
+    if (!reduce && 'IntersectionObserver' in window) {
+      const counters = root.querySelectorAll<HTMLElement>('[data-sx-count]');
+      const cio = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target as HTMLElement;
+            cio.unobserve(el);
+            const end = Number(el.dataset.sxCount);
+            const start = performance.now();
+            const dur = 1500;
+            const tick = (now: number) => {
+              const p = Math.min(1, (now - start) / dur);
+              el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            el.textContent = '0';
+            requestAnimationFrame(tick);
+          }),
+        { threshold: 0.6 },
+      );
+      counters.forEach((el) => cio.observe(el));
+    }
+
+    // Pointer-following glow on cards
+    root.querySelectorAll<HTMLElement>('.sx-glow').forEach((card) => {
+      card.addEventListener('pointermove', (e: PointerEvent) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+    // Tabs ([data-sx-tabs] > [role=tablist] > [role=tab], panels are [role=tabpanel])
+    root.querySelectorAll<HTMLElement>('[data-sx-tabs]').forEach((group) => {
+      const tabs = Array.from(group.querySelectorAll<HTMLElement>('[role="tab"]'));
+      const panels = Array.from(group.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+      const select = (index: number, focus = false) => {
+        tabs.forEach((tab, i) => {
+          const on = i === index;
+          tab.setAttribute('aria-selected', String(on));
+          tab.tabIndex = on ? 0 : -1;
+          if (on && focus) tab.focus();
+        });
+        panels.forEach((panel, i) => {
+          panel.hidden = i !== index;
+        });
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(i));
+        tab.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
+          else if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
+          else if (e.key === 'Home') select(0, true);
+          else if (e.key === 'End') select(tabs.length - 1, true);
+        });
+      });
+      select(0);
+    });
+
+    // Scroll progress bar
+    const bar = root.querySelector<HTMLElement>('.sx-progress span');
+    if (bar) {
+      const onScroll = () => {
+        if (!bar.isConnected) {
+          window.removeEventListener('scroll', onScroll);
+          return;
+        }
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${h > 0 ? Math.min(1, window.scrollY / h) : 0})`;
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+  }
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

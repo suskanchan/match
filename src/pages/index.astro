@@ -1,0 +1,80 @@
+---
+import LirenLayout from '~/layouts/LirenLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE, METADATA, I18N } from 'astrowind:config';
+import Hero from '~/components/liren/Hero.astro';
+import Facts from '~/components/liren/Facts.astro';
+import Story from '~/components/liren/Story.astro';
+import Method from '~/components/liren/Method.astro';
+import Proof from '~/components/liren/Proof.astro';
+import Plans from '~/components/liren/Plans.astro';
+import Cta from '~/components/liren/Cta.astro';
+
+const metadata = {
+  title: 'Website Development & SEO Company | Top League Technologies',
+  description:
+    'Website development and SEO for small businesses in Bhubaneswar and beyond. Plan your website, content and search visibility around your goals and budget.',
+  ignoreTitleTemplate: true,
+};
+
+// Structured data for the site and its publisher (unchanged from the original page).
+const organizationId = `${SITE?.site}/#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE?.site}/#website`,
+    name: SITE?.name,
+    url: SITE?.site,
+    inLanguage: I18N?.language,
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': organizationId,
+    name: SITE?.name,
+    url: SITE?.site,
+    logo: new URL('/favicon.svg', SITE?.site).toString(),
+    telephone: '+91 94395 80258',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Plot No. 281, B5, Ghanshyam Enclave, Mayfair Lagoon Road, Jayadev Vihar',
+      addressLocality: 'Bhubaneswar',
+      addressRegion: 'Odisha',
+      postalCode: '751013',
+      addressCountry: 'IN',
+    },
+    areaServed: ['Bhubaneswar', 'Odisha', 'India', 'Worldwide'],
+    sameAs: [
+      ...(METADATA?.twitter?.handle ? [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] : []),
+    ],
+    brand: {
+      '@type': 'Brand',
+      name: 'SEO Content Writer',
+      sameAs: ['https://www.linkedin.com/company/seo-content-writer/'],
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: 'hello@topleaguetech.com',
+      telephone: '+91 94395 80258',
+      availableLanguage: ['English'],
+    },
+  },
+];
+
+---
+
+<LirenLayout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+  <main id="main">
+    <Hero />
+    <Facts />
+    <Story />
+    <Method />
+    <Proof />
+    <Plans />
+    <Cta />
+  </main>
+</LirenLayout>
