@@ -22,17 +22,19 @@ const enquiryLink = '/contact/';
 
 // Each card: grid span, image ratio, category (also the filter chip), label and short title on the image.
 const cards = [
-  { cat: 'Beliefs', span: 4, ratio: '16/9', img: faf, label: 'What we believe · 01', short: 'Words', title: 'Words with a purpose', text: 'Content should do more than fill a page. It should answer questions, communicate value and help people make decisions.' },
+  { cat: 'Beliefs', span: 4, ratio: '16/9', img: faf, label: 'What we believe · 01', short: 'Words', title: 'Words with a purpose', text: 'Content should answer questions, communicate value and help people make decisions.' },
   { cat: 'Beliefs', span: 2, ratio: '4/3', img: orbit, label: 'What we believe · 02', short: 'Websites', title: 'Websites that work', text: 'Design, structure, performance and usability need to work together—not compete for attention.' },
-  { cat: 'Beliefs', span: 3, ratio: '16/10', img: helio, label: 'What we believe · 03', short: 'Growth', title: 'Growth that continues', text: 'Going live is a beginning. A business’s online presence should keep improving as its needs and audience evolve.' },
-  { cat: 'Approach', span: 3, ratio: '16/10', img: morgan, label: 'How we work · 01', short: 'Understand', title: 'Understand before creating', text: 'We take time to understand your business, your audience and what you want your website or content to achieve.' },
-  { cat: 'Approach', span: 2, ratio: '4/3', img: jelly, label: 'How we work · 02', short: 'Purpose', title: 'Make every page purposeful', text: 'Good design and good content should make it easier for people to understand what you offer and decide what to do next.' },
-  { cat: 'Approach', span: 4, ratio: '16/9', img: aisle, label: 'How we work · 03', short: 'Beyond launch', title: 'Think beyond launch', text: 'A website is not a one-time exercise. Content, search visibility and the experience you offer need attention over time.' },
-  { cat: 'People', span: 3, ratio: '1/1', img: susantaImage, label: 'Founder / Chief Blogger', short: 'Susanta', title: 'Susanta', text: 'He’s worked with small businesses, translating their ideas into content.', link: { href: 'https://github.com/topleague', text: 'GitHub ↗' }, alt: 'Susanta, Founder and Chief Blogger', photo: true },
-  { cat: 'People', span: 3, ratio: '1/1', img: meeraImage, label: 'Senior Content Writer', short: 'Meera', title: 'Meera', text: 'She creates well-researched, SEO-friendly articles that rank high.', alt: 'Meera, Senior Content Writer', photo: true },
+  { cat: 'Beliefs', span: 3, ratio: '16/10', img: helio, label: 'What we believe · 03', short: 'Growth', title: 'Growth that continues', text: 'Going live is a beginning. An online presence should keep improving as needs and audience evolve.' },
+  { cat: 'Approach', span: 3, ratio: '16/10', img: morgan, label: 'How we work · 01', short: 'Understand', title: 'Understand before creating', text: 'We take time to understand your business, your audience and what you want to achieve.' },
+  { cat: 'Approach', span: 2, ratio: '4/3', img: jelly, label: 'How we work · 02', short: 'Purpose', title: 'Make every page purposeful', text: 'Good design and content should make it easier to understand what you offer and decide what to do next.' },
+  { cat: 'Approach', span: 4, ratio: '16/9', img: aisle, label: 'How we work · 03', short: 'Beyond launch', title: 'Think beyond launch', text: 'A website is not a one-time exercise. Content and search visibility need attention over time.' },
 ];
-const chips = ['All', 'Beliefs', 'Approach', 'People'];
-const chipLabel = { All: 'All', Beliefs: 'What we believe', Approach: 'How we work', People: 'The people' };
+const chips = ['All', 'Beliefs', 'Approach'];
+const team = [
+  { name: 'Susanta', role: 'Founder / Chief Blogger', img: susantaImage, alt: 'Susanta, Founder and Chief Blogger', text: 'He’s worked with small businesses, translating their ideas into content.', link: { href: 'https://github.com/topleague', text: 'GitHub ↗' } },
+  { name: 'Meera', role: 'Senior Content Writer', img: meeraImage, alt: 'Meera, Senior Content Writer', text: 'She creates well-researched, SEO-friendly articles that rank high.' },
+];
+const chipLabel = { All: 'All', Beliefs: 'What we believe', Approach: 'How we work' };
 
 const testimonials = [
   { quote: 'If you are in search of good SEO articles, look no further. At Top League you will find the best team of content writers in the internet. I have been using their services for over a year and have accomplished great results in my online marketing campaign.', name: 'Roberto', role: 'Founder / Polo Mercantile' },
@@ -62,9 +64,8 @@ const testimonials = [
           <span class="pill-tag">Our story</span>
           <h2 class="serif page-h2">A small beginning. <em>A broader perspective.</em></h2>
           <p class="page-lead">We started with words. Over time, we learned that helping a business grow online takes more than writing good content.</p>
-          <p class="body-p">Every great story starts with a spark of inspiration—and for us, that spark was simple: a love for storytelling and a desire to help businesses find their voice online.</p>
-          <p class="body-p">Back in 2010, when content was just beginning to rule the digital world, we set out to craft words that could make an impact. Armed with passion (and a whole lot of coffee), we started as a small, scrappy team in Bhubaneswar, India, driven by one goal: to create content that not only ranks but also resonates.</p>
-          <p class="body-p">What started as a solo venture has since grown into a tight-knit, two-person team that works with clients from across the globe, helping businesses tell their unique stories and get the attention they deserve. Whether it’s an SEO-friendly blog post or a carefully crafted social media campaign, we take pride in every word we write, every idea we shape, and every client we help grow.</p>
+          <p class="body-p">Back in 2010, we started as a small, scrappy team in Bhubaneswar, India, driven by one goal: to create content that not only ranks but also resonates.</p>
+          <p class="body-p">What started as a solo venture is now a tight-knit, two-person team working with clients across the globe, and we take pride in every word we write.</p>
         </div>
       </div>
     </section>
@@ -73,7 +74,6 @@ const testimonials = [
       <div class="wrap">
         <div class="grid-head rv">
           <h2 class="serif page-h2">Thoughtful work. <em>Clear communication.</em></h2>
-          <p class="page-lead">No unnecessary complexity. We focus on understanding the problem and doing the work that makes a meaningful difference.</p>
         </div>
         <div class="chips" role="tablist" aria-label="Filter by topic" data-filter-bar>
           {chips.map((c, i) => <button type="button" role="tab" class={`chip${i === 0 ? ' is-active' : ''}`} aria-selected={i === 0 ? 'true' : 'false'} data-filter={c}>{chipLabel[c]}</button>)}
@@ -82,14 +82,33 @@ const testimonials = [
           {cards.map((c) => (
             <article class={`work-card rv span-${c.span}`} data-category={c.cat}>
               <div class="ph" style={`aspect-ratio:${c.ratio}`}>
-                <Image src={c.img} alt={c.alt ?? ''} widths={[400, 600, 800, 1000]} sizes={c.span === 2 ? '(min-width: 1024px) 400px, 92vw' : c.span === 3 ? '(min-width: 1024px) 600px, 92vw' : '(min-width: 1024px) 810px, 92vw'} loading="lazy" class={c.photo ? 'is-photo' : ''} />
+                <Image src={c.img} alt="" widths={[400, 600, 800, 1000]} sizes={c.span === 2 ? '(min-width: 1024px) 400px, 92vw' : c.span === 3 ? '(min-width: 1024px) 600px, 92vw' : '(min-width: 1024px) 810px, 92vw'} loading="lazy" />
                 <div class="ph-shade" aria-hidden="true"></div>
-                <div class="ph-text"><div class="ph-label">{c.cat === 'People' ? 'The people' : c.cat === 'Beliefs' ? 'What we believe' : 'How we work'}</div><div class="ph-title">{c.short}</div></div>
+                <div class="ph-text"><div class="ph-label">{c.cat === 'Beliefs' ? 'What we believe' : 'How we work'}</div><div class="ph-title">{c.short}</div></div>
               </div>
               <div class="meta">{c.label}</div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
-              {c.link && <a class="card-link" href={c.link.href} target="_blank" rel="noopener noreferrer">{c.link.text}</a>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="people">
+      <div class="wrap team-grid">
+        <div class="team-head rv">
+          <span class="pill-tag">The people</span>
+          <h2 class="serif page-h2">Small team. <em>Personal involvement.</em></h2>
+        </div>
+        <div class="team-cards">
+          {team.map((m) => (
+            <article class="team-card rv">
+              <div class="team-photo"><Image src={m.img} alt={m.alt} widths={[240, 360, 480]} sizes="(min-width: 1024px) 280px, 44vw" loading="lazy" /></div>
+              <h3>{m.name}</h3>
+              <div class="meta">{m.role}</div>
+              <p>{m.text}</p>
+              {m.link && <a class="card-link" href={m.link.href} target="_blank" rel="noopener noreferrer">{m.link.text}</a>}
             </article>
           ))}
         </div>
@@ -106,8 +125,10 @@ const testimonials = [
         <div class="kind-grid">
           {testimonials.map((t) => (
             <figure class="kind-q rv">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <span class="qmark" aria-hidden="true">“</span>
               <blockquote>{t.quote}</blockquote>
-              <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
+              <figcaption><span class="av" aria-hidden="true">{t.name[0]}</span><span class="who"><strong>{t.name}</strong><span>{t.role}</span></span></figcaption>
             </figure>
           ))}
         </div>
@@ -119,7 +140,7 @@ const testimonials = [
         <span class="pill-tag">Have a project in mind?</span>
         <h2 class="serif cta-heading">Let’s make your online presence <em>work harder.</em></h2>
         <p class="page-lead">Tell us what you’re working on. We’ll take it from there.</p>
-        <div class="acts"><a class="btn btn-primary" href={enquiryLink}>Get in touch <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="/#plans">See the plans</a></div>
+        <div class="acts"><a class="btn btn-primary" href={enquiryLink}>Get in touch <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
   </main>
