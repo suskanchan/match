@@ -105,6 +105,10 @@ export default defineConfig({
   ],
 
   image: {
+    // trailingSlash is 'always', so the dev image endpoint must carry the slash too,
+    // otherwise <Image> requests to /_image 404 in `astro dev` (builds are unaffected).
+    endpoint: { route: '/_image/' },
+
     // Astro's default Sharp service handles local images.
     //
     // Most remote CDN images (Unsplash, Cloudinary, Imgix…) are routed by
