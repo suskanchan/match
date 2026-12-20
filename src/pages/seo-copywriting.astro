@@ -10,152 +10,184 @@ const metadata = {
 const enquiryLink = '/contact/';
 
 const pages = [
-  { n: '01', type: 'Front door', title: 'Homepage copy', text: 'Communicate what your business does, who it serves and why visitors should care.' },
-  { n: '02', type: 'Services', title: 'Service page copy', text: 'Explain your services, highlight their benefits and encourage potential customers to get in touch.' },
-  { n: '03', type: 'Campaigns', title: 'Landing page copy', text: 'Build focused messages around a particular offer, campaign or audience.' },
-  { n: '04', type: 'Trust', title: 'About Us pages', text: 'Tell your business story, communicate your values and give visitors reasons to trust you.' },
+  { title: 'Homepage copy', text: 'What your business does, who it serves and why visitors should care.' },
+  { title: 'Service page copy', text: 'Your services explained, their benefits clear, and a reason to get in touch.' },
+  { title: 'Landing page copy', text: 'One focused message for one offer, campaign or audience.' },
+  { title: 'About Us pages', text: 'Your story and values, and reasons for visitors to trust you.' },
 ];
 
+const usual = [
+  'Confusing headlines',
+  'Generic descriptions',
+  'Weak calls to action',
+  'Pages that ignore search intent',
+];
+const better = [
+  'Headlines that say what you do',
+  'Specific benefits, in plain words',
+  'One clear next step',
+  'Structure that respects search intent',
+];
+
+const icons = [
+  '<rect x="10" y="22" width="44" height="30" rx="3"/><path d="M24 22v-6h16v6M10 36h44"/>',
+  '<path d="M10 14h44v28H28l-12 10V42h-6z"/>',
+  '<path d="M12 52l6-18L44 8l12 12-26 26z"/><path d="M38 14l12 12M12 52l12-4"/>',
+  '<path d="M10 34l14 14L54 16"/>',
+];
 const steps = [
-  { n: '01', title: 'Understand your business', text: 'We learn about your business, audience, offerings and objectives.' },
-  { n: '02', title: 'Find the right message', text: 'We identify your selling points, customer concerns and the messages your website needs to communicate.' },
-  { n: '03', title: 'Write persuasive copy', text: 'We develop clear, engaging content with meaningful headlines, natural keyword integration and purposeful calls to action.' },
-  { n: '04', title: 'Review and refine', text: 'We polish the copy, incorporate agreed feedback and deliver content ready for your website.' },
+  { n: '01', title: 'Understand your business', text: 'Your audience, offers and goals.' },
+  { n: '02', title: 'Find the right message', text: 'Your selling points, your customers’ concerns, and what each page must say.' },
+  { n: '03', title: 'Write persuasive copy', text: 'Clear headlines. Natural keywords. A purposeful call to action.' },
+  { n: '04', title: 'Review and refine', text: 'We polish, add your agreed feedback and deliver copy ready for your site.' },
 ];
 
 const whys = [
-  { n: '01', type: 'Experience', title: 'Industry experience since 2006', text: 'We’ve been working with business content since 2006. Top League Technologies was established in 2010.' },
-  { n: '02', type: 'Search', title: 'Persuasion with SEO awareness', text: 'We write for people first while keeping search intent and on-page SEO considerations in mind.' },
-  { n: '03', type: 'Voice', title: 'Your business, your voice', text: 'We understand your offerings and communicate them in a way that reflects your brand.' },
-  { n: '04', type: 'People', title: 'A hands-on team', text: 'Work directly with an experienced, approachable team instead of being another order in a content production pipeline.' },
+  { title: 'Experience since 2006', text: 'Business content is what we’ve done since 2006. Top League was established in 2010.' },
+  { title: 'Persuasion with SEO awareness', text: 'We write for people first, with search intent and on-page SEO in mind.' },
+  { title: 'Your business, your voice', text: 'We learn your offer and say it the way your brand would.' },
+  { title: 'A hands-on team', text: 'You work directly with people who care, not a content production line.' },
 ];
 
 const plans = [
-  { name: 'Basic', note: 'For a smaller website', price: '$299', pages: '5', delivery: '5 business days', featured: false },
-  { name: 'Standard', note: 'For a growing website', price: '$449', pages: '10', delivery: '10 business days', featured: true },
-  { name: 'Premium', note: 'For a larger website', price: '$599', pages: '20', delivery: '20 business days', featured: false },
+  { name: 'Basic', note: 'For a smaller website.', price: '$299', pages: '5', delivery: '5 business days', featured: false },
+  { name: 'Standard', note: 'For a growing website.', price: '$449', pages: '10', delivery: '10 business days', featured: true },
+  { name: 'Premium', note: 'For a larger website.', price: '$599', pages: '20', delivery: '20 business days', featured: false },
 ];
-
 ---
-
-<LirenLayout metadata={metadata} pageClass="svc-page">
+<LirenLayout metadata={metadata} pageClass="svc-page wd-page">
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <span class="pill-tag">SEO copywriting</span>
-        <h1 class="page-hero-title serif">Website copy that <em>moves people.</em></h1>
-        <p class="page-lead">Website copy that connects with your audience, communicates your value and encourages action.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href="#packages">Explore packages <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="#approach">See how we work <span aria-hidden="true">↓</span></a>
+    <section class="wd-hero">
+      <div class="wrap wd-hero-grid">
+        <div>
+          <span class="pill-tag">SEO copywriting</span>
+          <h1 class="wd-h1">Website copy that <span class="hand">moves</span> people.</h1>
+          <p class="wd-lead">Clear, persuasive copy that tells visitors why to choose you.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href="#packages">Explore packages <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#approach">See how we work <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="eyebrow wd-note">Industry experience since 2006 · Top League since 2010</div>
         </div>
-        <div class="eyebrow svc-since">Industry experience since 2006 · Top League established in 2010</div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="message">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">The message matters</span>
-          <h2 class="svc-h2">Visitors are landing on your website. <em>Are your words giving them a reason to stay?</em></h2>
-          <p class="page-lead">Your website might have a great design, a useful product and a competitive offer. But if your message doesn’t connect with visitors, you could be losing potential customers.</p>
-          <p class="page-lead">Confusing headlines, generic descriptions and weak calls to action make it harder for people to understand why they should choose you.</p>
-          <p class="page-lead"><strong>We help you get your message across.</strong> We combine persuasive writing with SEO-aware content structure to make your website clearer, more relevant and more compelling.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="formats">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">What we write</span>
-          <h2 class="svc-h2">Every page has a purpose. <em>Your copy should reflect it.</em></h2>
-          <p class="page-lead">Website copy shaped around what each page needs to communicate, and what you want visitors to do next.</p>
-        </div>
-        <div class="svc-cards">
-          {pages.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </article>
-          ))}
+        <div class="wd-art wc-art" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="hatch"></span>
+          <div class="scrawl">Say it clearly.
+            <svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6c18 2 34 8 46 26M50 32l-12-3M50 32l-2-12"/></svg>
+          </div>
+          <div class="wd-frame main">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="wc-page">
+              <div class="nav"><i></i><span><i></i><i></i><i></i></span></div>
+              <div class="k">Your business</div>
+              <div class="t">Say what you do. Say why it matters.</div>
+              <i class="l w90"></i><i class="l w70"></i>
+              <span class="go">Get in touch ↗</span>
+            </div>
+          </div>
+          <div class="wc-swap">
+            <div class="k">Before → after</div>
+            <div class="was">Quality services at great prices</div>
+            <div class="now">We build websites for small businesses</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="svc-band" id="approach">
-      <div class="wrap svc-duo">
+    <section class="wd-alt" id="formats">
+      <div class="wrap wd-split">
         <div class="rv">
-          <div class="eyebrow">Our approach</div>
-          <h2 class="svc-h2">Good copy doesn’t <em>happen by accident.</em></h2>
-          <p class="page-lead">A straightforward process that turns what you know about your business into a clear message for your customers.</p>
-          <a class="btn btn-accent" href={enquiryLink}>Discuss your project <span aria-hidden="true">↗</span></a>
+          <span class="pill-tag">What we write</span>
+          <h2 class="wd-h2">Every page has a purpose. <em>Your copy should reflect it.</em></h2>
+          <p class="lede">Copy shaped around what each page must say and what you want visitors to do next.</p>
+          <a class="btn btn-primary" href={enquiryLink}>Discuss your project <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="steps">
-          {steps.map((s) => (
-            <article class="step rv">
-              <span class="sn">{s.n}</span>
-              <div><h3>{s.title}</h3><p>{s.text}</p></div>
+        <div class="wd-list rv">
+          {pages.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.title}<span class="pm" aria-hidden="true"></span></summary>
+              <div class="body"><p>{f.text}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-quote" id="proof">
+      <div class="wrap rv">
+        <blockquote>“Top League did a great job writing content for our website. They followed our direction very closely and were readily available for every stage of the project. I would highly recommend their writing skills and will be utilizing their services again. Great Job!”</blockquote>
+        <p class="by"><strong>Jason Hamblin</strong>Senior Executive, L2T Media</p>
+        <a class="btn btn-accent" href={enquiryLink}>Discuss your project <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="message">
+      <div class="wrap wd-split">
+        <div class="rv">
+          <span class="pill-tag">The message matters</span>
+          <h2 class="wd-h2">Great design can’t save <em>weak words.</em></h2>
+          <p class="lede">Visitors land on your site. If your message doesn’t connect, they leave. We make it clearer, more relevant and more compelling.</p>
+        </div>
+        <div class="wd-vs rv">
+          <div class="no"><h3>Words that lose visitors</h3><ul>{usual.map((t) => <li><span aria-hidden="true">×</span>{t}</li>)}</ul></div>
+          <div><h3>Words that win them</h3><ul>{better.map((t) => <li><span aria-hidden="true">✓</span>{t}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-alt wd-gap" id="approach">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">Our approach</span>
+          <h2 class="wd-h2">Good copy doesn’t <em>happen by accident.</em></h2>
+        </div>
+        <div class="wd-steps">
+          {steps.map((s, i) => (
+            <article class="wd-step rv">
+              <svg viewBox="0 0 64 64" aria-hidden="true" set:html={icons[i]}></svg>
+              <span class="no">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="why">
+    <section class="wd-sec" id="why">
       <div class="wrap">
-        <div class="svc-head rv">
+        <div class="wd-head rv">
           <span class="pill-tag">Why Top League</span>
-          <h2 class="svc-h2">Words matter. <em>Experience makes a difference.</em></h2>
-          <p class="page-lead">Thoughtful copy, a practical understanding of SEO and a team that takes the time to understand your business.</p>
+          <h2 class="wd-h2">Words matter. <em>Experience shows.</em></h2>
         </div>
-        <div class="svc-cards">
-          {whys.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+        <div class="wc-why">
+          {whys.map((w) => (
+            <article class="rv">
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="proof">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">Client feedback</span>
-          <h2 class="svc-h2">Good work is <em>remembered.</em></h2>
-        </div>
-        <div class="svc-proof">
-          <figure class="pq feat rv">
-            <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>Top League did a great job writing content for our website. They followed our direction very closely and were readily available for every stage of the project. I would highly recommend their writing skills and will be utilizing their services again. Great Job!</blockquote>
-            <figcaption><span class="av" aria-hidden="true">J</span><span class="who"><strong>Jason Hamblin</strong><span>Senior Executive, L2T Media</span></span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="packages">
+    <section class="wd-sec" id="packages">
       <div class="wrap">
         <div class="svc-head rv">
           <span class="pill-tag">Copywriting packages</span>
           <h2 class="svc-h2">Professional website copy. <em>Straightforward packages.</em></h2>
-          <p class="page-lead">Each page includes up to 300 words of website copy. Choose the package that fits your website.</p>
+          <p class="page-lead">Each page includes up to 300 words of website copy. Pick the package that fits your site.</p>
         </div>
         <div class="svc-pkg">
           {plans.map((p) => (
             <article class={`pc rv${p.featured ? ' rec' : ''}`}>
               <div class="k">{p.name}{p.featured && <span class="rec-t">Popular</span>}</div>
-              <h3>{p.note}</h3>
-              <p class="cap">Price per package</p>
+              <p class="cap">{p.note}</p>
               <div class="price">{p.price}</div>
               <a class="btn" href={enquiryLink}>Discuss this package <span aria-hidden="true">↗</span></a>
               <div class="rows">
                 <div class="pr"><span class="l">Website pages</span><span class="v">{p.pages}</span></div>
-                <div class="pr"><span class="l">Length</span><span class="v">Up to 300 words per page</span></div>
+                <div class="pr"><span class="l">Length</span><span class="v">Up to 300 words a page</span></div>
                 <div class="pr"><span class="l">Delivery</span><span class="v">{p.delivery}</span></div>
               </div>
             </article>
@@ -168,7 +200,7 @@ const plans = [
       <div class="wrap cta-soft-in rv">
         <span class="pill-tag">Let’s talk</span>
         <h2 class="serif cta-heading">Your website deserves <em>better words.</em></h2>
-        <p class="page-lead">Let’s make your message clearer, your value easier to understand and your website more persuasive.</p>
+        <p class="page-lead">Let’s make your message clearer and your value easier to understand.</p>
         <div class="acts"><a class="btn btn-primary" href={enquiryLink}>Discuss your project <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>

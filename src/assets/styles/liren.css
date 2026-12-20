@@ -553,3 +553,25 @@ details.cmp{background:none;border:0;border-radius:0;padding:0}
 @media(max-width:767px){.wa-art .wa-brief{display:none}.wa-doc{padding:22px 20px 26px}.wa-doc .t{font-size:21px}}
 .wd-art .dot{height:auto;animation:none;box-shadow:none}
 @media(max-width:767px){.wa-art .main{width:100%}}
+
+/* copywriting page */
+.wc-art .main{width:84%}
+.wc-page{padding:20px 30px 34px;background:var(--card)}
+.wc-page .nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;margin-bottom:36px;border-bottom:1px solid var(--line-strong)}
+.wc-page .nav i{display:block;width:44px;height:10px;border-radius:5px;background:var(--ink)}
+.wc-page .nav span{display:flex;gap:12px}.wc-page .nav span i{width:28px;background:var(--bg-3)}
+.wc-page .k{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wc-page .t{margin:14px 0 20px;font:600 30px/1.12 var(--sans);letter-spacing:-.03em;color:var(--ink);max-width:340px}
+.wc-page .l{display:block;height:9px;margin-bottom:12px;border-radius:5px;background:var(--bg-3)}
+.wc-page .w90{width:90%}.wc-page .w70{width:70%}
+.wc-page .go{display:inline-block;margin-top:14px;padding:11px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:500 14px var(--sans)}
+.wc-swap{position:absolute;right:0;bottom:0;width:50%;padding:20px 22px 22px;background:var(--card);border:1px solid var(--line-strong);border-radius:16px;box-shadow:0 24px 44px -20px #14121066;transform:rotate(2deg)}
+.wc-swap .k{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.wc-swap .was{font:400 15px/1.4 var(--sans);color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:1px}
+.wc-swap .now{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-strong);font:600 16px/1.35 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.wc-why{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px}
+.wc-why article{padding-top:28px;border-top:1px solid var(--ink)}
+.wc-why h3{font:500 24px/1.25 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.wc-why p{margin-top:12px;max-width:460px;font-size:17px;line-height:1.6;color:var(--ink-2)}
+@media(max-width:1023px){.wc-why{grid-template-columns:1fr;gap:40px}}
+@media(max-width:767px){.wc-art .wc-swap{display:none}.wc-art .main{width:100%}.wc-page{padding:18px 20px 26px}.wc-page .t{font-size:24px}.wc-page .nav{margin-bottom:24px}}
