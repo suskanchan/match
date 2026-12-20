@@ -11,178 +11,193 @@ const metadata = {
 const sampleLink = '/contact/';
 
 const why = [
-  { n: '01', type: 'Meaning', title: 'Features need meaning', text: 'Features tell shoppers what a product has. Benefits help them understand what it can do for them. We bring the two together through clear, compelling writing.' },
-  { n: '02', type: 'Answers', title: 'Buyers need answers', text: 'We consider your target audience, their priorities and the questions they’re likely to ask before putting words on the page.' },
-  { n: '03', type: 'Visibility', title: 'Products need visibility', text: 'We incorporate relevant search keywords naturally, without compromising readability or turning your descriptions into keyword lists.' },
+  { title: 'Features need meaning', text: 'Features say what a product has. Benefits say what it does for the buyer. We bring the two together in clear, compelling writing.' },
+  { title: 'Buyers need answers', text: 'We consider your audience, their priorities and the questions they’ll ask before we write a word.' },
+  { title: 'Products need visibility', text: 'Relevant keywords, used naturally. Readable copy, not keyword lists.' },
 ];
 
-const moments = [
-  { t: 'Browsing', d: 'Imagine someone browsing your online store.' },
-  { t: 'Interested', d: 'They find a product that looks promising. The photographs are appealing. The price seems reasonable.' },
-  { t: 'Scrolling', d: 'They scroll down to learn a little more.' },
-  { t: 'Nothing to go on', d: 'But the description tells them almost nothing. Just a list of specifications, a few generic sentences and perhaps some technical details copied from the manufacturer’s catalogue.' },
-  { t: 'Still asking', d: 'They still have questions. Will it solve their problem? Is it worth the price? What makes it different from the alternatives?' },
-  { t: 'Another tab', d: 'They hesitate. They open another tab. And your product becomes just another option they considered.' },
+const story = [
+  'They’re browsing your store.',
+  'One product looks promising. The photos are good. The price is fair.',
+  'They scroll down for details.',
+  'They find a spec list and a few generic lines.',
+  'They still have questions. Will it work for me? Is it worth it?',
+  'They open another tab.',
 ];
 
 const usual = [
   'Long lists of unexplained specifications',
-  'Generic claims that could describe any product',
+  'Generic claims that fit any product',
   'Keyword-heavy sentences that are hard to read',
-  'Pushy language and exaggerated promises',
+  'Pushy language and big promises',
 ];
 const better = [
   'Clear information that answers real questions',
-  'Meaningful benefits connected to product features',
+  'Benefits connected to product features',
   'Natural keywords and readable copy',
-  'Persuasion grounded in the product’s actual value',
+  'Persuasion grounded in real value',
 ];
 
+const icons = [
+  '<path d="M32 8l22 11v26L32 56 10 45V19z"/><path d="M10 19l22 11 22-11M32 30v26"/>',
+  '<circle cx="32" cy="22" r="10"/><path d="M12 54c2-12 10-18 20-18s18 6 20 18"/>',
+  '<path d="M12 52l6-18L44 8l12 12-26 26z"/><path d="M38 14l12 12M12 52l12-4"/>',
+  '<path d="M10 34l14 14L54 16"/>',
+];
 const steps = [
-  { n: '01', title: 'Understand the product', text: 'We examine its features, specifications, intended uses and distinguishing qualities. We identify what a prospective customer needs to know.' },
-  { n: '02', title: 'Understand the buyer', text: 'Who is likely to purchase this product? What matters to them? What concerns might prevent them from buying?' },
-  { n: '03', title: 'Find the right words', text: 'We identify relevant keywords and translate product information into clear, benefit-oriented language.' },
-  { n: '04', title: 'Write, review and refine', text: 'We review the copy for clarity, accuracy, readability and SEO considerations before delivery.' },
+  { n: '01', title: 'Understand the product', text: 'Its features, uses and what sets it apart. What a buyer needs to know.' },
+  { n: '02', title: 'Understand the buyer', text: 'Who buys it, what matters to them, and what might stop them.' },
+  { n: '03', title: 'Find the right words', text: 'Relevant keywords, turned into clear, benefit-led language.' },
+  { n: '04', title: 'Write, review, refine', text: 'We check clarity, accuracy, readability and SEO before delivery.' },
 ];
 
 const included = [
-  { n: '01', type: 'Search', title: 'SEO titles and meta descriptions', text: 'We provide SEO titles and meta descriptions alongside your product descriptions, helping each product page make a stronger first impression in search.' },
-  { n: '02', type: 'Consistency', title: 'A consistent catalogue', text: 'Whether you have a handful of products or hundreds, your catalogue should communicate a consistent brand personality.' },
-  { n: '03', type: 'Bulk value', title: 'Better value on bulk orders', text: 'Have a large catalogue to populate? Ask us about volume-based pricing for qualifying bulk orders.' },
-  { n: '04', type: 'Free sample', title: 'Try before you commit', text: 'Not sure whether our writing is right for your business? Get in touch to discuss a sample before choosing a package.' },
+  { title: 'SEO titles and meta descriptions', text: 'Delivered with your descriptions, so each product page makes a stronger first impression in search.' },
+  { title: 'A consistent catalogue', text: 'A handful of products or hundreds, one brand personality throughout.' },
+  { title: 'Better value on bulk orders', text: 'Large catalogue to fill? Ask about volume-based pricing for qualifying orders.' },
+  { title: 'Try before you commit', text: 'Not sure we’re the right fit? Ask for a sample before choosing a package.' },
 ];
 
 const plans = [
-  { name: 'Basic', note: 'A practical starting point', text: 'For businesses looking to experience our product description writing before placing a larger order.', li: ['Product-focused descriptions', 'Research-led writing', 'SEO-aware copy'], featured: false },
-  { name: 'Standard', note: 'For growing catalogues', text: 'For online stores improving product content across a growing catalogue.', li: ['Consistent catalogue voice', 'Product and audience research', 'SEO titles and meta descriptions'], featured: true },
-  { name: 'Premium', note: 'For larger catalogues', text: 'For businesses with substantial product ranges that need consistent descriptions at scale.', li: ['Bulk-order planning', 'Consistent writing standards', 'Volume-based pricing'], featured: false },
+  { name: 'Basic', note: 'A practical starting point.', li: ['Product-focused descriptions', 'Research-led writing', 'SEO-aware copy'], featured: false },
+  { name: 'Standard', note: 'For growing catalogues.', li: ['Consistent catalogue voice', 'Product and audience research', 'SEO titles and meta descriptions'], featured: true },
+  { name: 'Premium', note: 'For larger catalogues.', li: ['Bulk-order planning', 'Consistent writing standards', 'Volume-based pricing'], featured: false },
 ];
-
 ---
-
-<LirenLayout metadata={metadata} pageClass="svc-page">
+<LirenLayout metadata={metadata} pageClass="svc-page wd-page">
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <span class="pill-tag">Product description writing</span>
-        <h1 class="page-hero-title serif">Product descriptions that make <em>buying easier.</em></h1>
-        <p class="page-lead">We turn product features into meaningful reasons to buy, with persuasive, research-driven and SEO-friendly product descriptions.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href={sampleLink}>Request a free sample <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="#included">See what’s included <span aria-hidden="true">↓</span></a>
+    <section class="wd-hero">
+      <div class="wrap wd-hero-grid">
+        <div>
+          <span class="pill-tag">Product description writing</span>
+          <h1 class="wd-h1">Product descriptions that make <span class="hand">buying</span> easier.</h1>
+          <p class="wd-lead">Research-led, search-aware copy that turns features into reasons to buy.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href={sampleLink}>Request a free sample <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#included">See what’s included <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="eyebrow wd-note">No obligation. Just good product writing to evaluate.</div>
         </div>
-        <div class="eyebrow svc-since">No obligation. Just good product writing for you to evaluate.</div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="why">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">Why it matters</span>
-          <h2 class="svc-h2">Good product descriptions <em>make the value obvious.</em></h2>
-          <p class="page-lead">The right words connect what a product does with what a customer actually cares about.</p>
-        </div>
-        <div class="svc-cards c3">
-          {why.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="moment">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">A familiar shopping moment</span>
-          <h2 class="svc-h2">Someone is interested in your product. <em>But are they convinced?</em></h2>
-        </div>
-        <div class="svc-moments">
-          {moments.map((m, i) => (
-            <article class="fmt rv">
-              <div class="top"><span class="n">{String(i + 1).padStart(2, '0')}</span><span class="t">{m.t}</span></div>
-              <p>{m.d}</p>
-            </article>
-          ))}
+        <div class="wd-art pd-art" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="hatch"></span>
+          <div class="scrawl">Make the value obvious.
+            <svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6c18 2 34 8 46 26M50 32l-12-3M50 32l-2-12"/></svg>
+          </div>
+          <div class="pd-card">
+            <div class="img">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 18h32M48 18v12c-8 6-12 14-12 24v44a8 8 0 008 8h32a8 8 0 008-8V54c0-10-4-18-12-24V18"/><path d="M36 62h48M36 86h48"/></svg>
+            </div>
+            <div class="t">Your product name</div>
+            <i class="l w90"></i><i class="l w70"></i>
+            <span class="go">Add to cart</span>
+          </div>
+          <div class="pd-serp">
+            <div class="k">Search result</div>
+            <div class="st">A title that earns the click</div>
+            <i class="u"></i>
+            <i class="l w100"></i><i class="l w60"></i>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="versus">
-      <div class="wrap svc-duo">
-        <div class="svc-copy rv">
-          <span class="pill-tag">The Top League approach</span>
-          <h2 class="svc-h2">Your product may be excellent. <em>Your description should make that obvious.</em></h2>
-          <p class="page-lead">Effective product copy doesn’t need to be complicated. It needs to communicate the right things in the right way.</p>
-        </div>
-        <div class="svc-compare">
-          <article class="cmp rv">
-            <div class="lab">The usual way</div>
-            <h3>Descriptions that don’t help</h3>
-            <ul>{usual.map((t) => <li><span class="mk" aria-hidden="true">×</span>{t}</li>)}</ul>
-          </article>
-          <article class="cmp ours rv">
-            <div class="lab">The Top League approach</div>
-            <h3>Descriptions that do</h3>
-            <ul>{better.map((t) => <li><span class="mk" aria-hidden="true">✓</span>{t}</li>)}</ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-band" id="approach">
-      <div class="wrap svc-duo">
+    <section class="wd-alt" id="why">
+      <div class="wrap wd-split">
         <div class="rv">
-          <div class="eyebrow">How we work</div>
-          <h2 class="svc-h2">Before we write about your product, <em>we need to understand it.</em></h2>
-          <p class="page-lead">Good product descriptions don’t begin with a writing template. They begin with understanding.</p>
-          <a class="btn btn-accent" href={sampleLink}>Request a free sample <span aria-hidden="true">↗</span></a>
+          <span class="pill-tag">Why it matters</span>
+          <h2 class="wd-h2">Good descriptions make <em>the value obvious.</em></h2>
+          <p class="lede">The right words connect what a product does with what a customer cares about.</p>
+          <a class="btn btn-primary" href={sampleLink}>Request a free sample <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="steps">
-          {steps.map((s) => (
-            <article class="step rv">
-              <span class="sn">{s.n}</span>
-              <div><h3>{s.title}</h3><p>{s.text}</p></div>
-            </article>
+        <div class="wd-list rv">
+          {why.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.title}<span class="pm" aria-hidden="true"></span></summary>
+              <div class="body"><p>{f.text}</p></div>
+            </details>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="included">
+    <section class="pd-story" id="moment">
       <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">What’s included</span>
-          <h2 class="svc-h2">Everything your product page needs <em>to make a stronger impression.</em></h2>
+        <div class="pd-story-grid">
+          <div class="rv">
+            <span class="pill-tag">A familiar shopping moment</span>
+            <h2 class="wd-h2">Someone likes your product. <em>Are they convinced?</em></h2>
+          </div>
+          <ol class="rv">
+            {story.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{s}</li>)}
+          </ol>
         </div>
-        <div class="svc-cards">
-          {included.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+        <p class="pd-story-end serif rv">Your product becomes <em>one more option</em> they considered.</p>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="versus">
+      <div class="wrap wd-split">
+        <div class="rv">
+          <span class="pill-tag">The Top League approach</span>
+          <h2 class="wd-h2">Your product may be excellent. <em>Say so clearly.</em></h2>
+          <p class="lede">Good product copy isn’t complicated. It says the right things in the right way.</p>
+        </div>
+        <div class="wd-vs rv">
+          <div class="no"><h3>Descriptions that don’t help</h3><ul>{usual.map((t) => <li><span aria-hidden="true">×</span>{t}</li>)}</ul></div>
+          <div><h3>Descriptions that do</h3><ul>{better.map((t) => <li><span aria-hidden="true">✓</span>{t}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-alt wd-gap" id="approach">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">How we work</span>
+          <h2 class="wd-h2">Before we write about your product, <em>we get to know it.</em></h2>
+        </div>
+        <div class="wd-steps">
+          {steps.map((s, i) => (
+            <article class="wd-step rv">
+              <svg viewBox="0 0 64 64" aria-hidden="true" set:html={icons[i]}></svg>
+              <span class="no">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="packages">
+    <section class="wd-sec" id="included">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">What’s included</span>
+          <h2 class="wd-h2">Everything a product page needs <em>to impress.</em></h2>
+        </div>
+        <div class="wc-why">
+          {included.map((w) => (
+            <article class="rv">
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="packages">
       <div class="wrap">
         <div class="svc-head rv">
           <span class="pill-tag">Writing packages</span>
           <h2 class="svc-h2">Start small. <em>Scale when you’re ready.</em></h2>
-          <p class="page-lead">Whether you’re testing the waters or building an entire catalogue, there’s a package to get you moving.</p>
+          <p class="page-lead">Testing the waters or filling a whole catalogue, there’s a package to get you moving.</p>
         </div>
         <div class="svc-pkg">
           {plans.map((p) => (
             <article class={`pc rv${p.featured ? ' rec' : ''}`}>
               <div class="k">{p.name}{p.featured && <span class="rec-t">Popular</span>}</div>
-              <h3>{p.note}</h3>
-              <p class="cap">{p.text}</p>
+              <p class="cap">{p.note}</p>
               <a class="btn" href={sampleLink}>Discuss your requirements <span aria-hidden="true">↗</span></a>
               <ul class="feats">{p.li.map((t) => <li>{t}</li>)}</ul>
             </article>
@@ -195,7 +210,7 @@ const plans = [
       <div class="wrap cta-soft-in rv">
         <span class="pill-tag">Let’s talk</span>
         <h2 class="serif cta-heading">Let’s make your descriptions <em>shine.</em></h2>
-        <p class="page-lead">You’ve already invested in your products. Let’s make the shoppers notice what they’re worth.</p>
+        <p class="page-lead">You’ve invested in your products. Let’s help shoppers see what they’re worth.</p>
         <div class="acts"><a class="btn btn-primary" href={sampleLink}>Request a free sample <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>

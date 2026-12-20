@@ -17,9 +17,9 @@ const stats = [
 ];
 
 const problems = [
-  { n: '01', type: 'Speed', title: 'Slow pages lose twice', text: 'Visitors leave. Search engines notice.' },
-  { n: '02', type: 'Structure', title: 'Messy structure hides good content', text: 'Pages that are hard to crawl are hard to rank.' },
-  { n: '03', type: 'Journeys', title: 'Unclear journeys waste traffic', text: 'Visitors who can’t find the next step don’t get in touch.' },
+  { title: 'Slow pages lose twice', text: 'Visitors leave. Search engines notice.' },
+  { title: 'Messy structure hides good content', text: 'Pages that are hard to crawl are hard to rank.' },
+  { title: 'Unclear journeys waste traffic', text: 'Visitors who can’t find the next step don’t get in touch.' },
 ];
 
 const oldWay = [
@@ -31,127 +31,138 @@ const oldWay = [
 const newWay = [
   'Search intent shapes the pages before design begins',
   'Speed, structure and markup built in',
-  'The people who build it are the people who optimise it',
+  'One team builds and optimises',
   'Nothing capped. Nothing lost in handover.',
 ];
 
+const icons = [
+  '<path d="M8 46a24 24 0 0 1 48 0"/><path d="M32 46l13-15"/><circle cx="32" cy="46" r="3"/>',
+  '<rect x="24" y="8" width="16" height="12"/><rect x="6" y="44" width="16" height="12"/><rect x="42" y="44" width="16" height="12"/><path d="M32 20v12M14 44V32h36v12"/>',
+  '<path d="M22 18L8 32l14 14M42 18l14 14-14 14M36 12L28 52"/>',
+  '<path d="M12 12h40M12 24h40M12 36h22"/><circle cx="46" cy="44" r="8"/><path d="M52 50l6 6"/>',
+];
 const four = [
-  { n: '01', type: 'Speed', title: 'Fast by design', text: 'Mobile-first builds that load quickly and pass performance checks. Aim for a Largest Contentful Paint under 2.5 seconds.' },
-  { n: '02', type: 'Structure', title: 'Pages that make sense', text: 'Logical headings, links and URLs. Easy for visitors and search engines.' },
-  { n: '03', type: 'Code', title: 'Clean technical foundations', text: 'Metadata, indexing, redirects and structured data handled in the build.' },
-  { n: '04', type: 'Content', title: 'Written for real searches', text: 'Every page answers what people actually look for. No keyword stuffing.' },
+  { n: '01', title: 'Fast by design', text: 'Mobile-first builds that load quickly. We aim for a Largest Contentful Paint under 2.5 seconds.' },
+  { n: '02', title: 'Pages that make sense', text: 'Logical headings, links and URLs. Easy for visitors and search engines.' },
+  { n: '03', title: 'Clean technical foundations', text: 'Metadata, indexing, redirects and structured data, handled in the build.' },
+  { n: '04', title: 'Written for real searches', text: 'Every page answers what people actually look for. No keyword stuffing.' },
 ];
 
 const loop = [
   { n: '01', title: 'Track what ranks', text: 'See which pages and searches bring people in.' },
   { n: '02', title: 'Fix what slips', text: 'Speed, structure and technical issues, handled by developers.' },
-  { n: '03', title: 'Add what’s missing', text: 'New pages and content for the searches you’re not yet answering.' },
+  { n: '03', title: 'Add what’s missing', text: 'New pages and content for searches you don’t yet answer.' },
 ];
 
 const paths = [
   { k: 'New website', t: 'Build it SEO-ready', d: 'Search planned before design.', feat: false, cta: 'Plan my new site', li: ['Research before design', 'Fast, well-structured build', 'Launch checks included'] },
   { k: 'Existing website', t: 'Fix the foundations', d: 'Find what’s holding it back.', feat: true, cta: 'Review my website', li: ['Speed, structure and technical review', 'Content and on-page fixes', 'Fixed by developers, not just reported'] },
-  { k: 'Needs a rethink', t: 'Rebuild with SEO at the core', d: 'When the site itself is the limit.', feat: false, cta: 'Talk it through', li: ['Restructured pages and navigation', 'Redesigned for speed and usability', 'Redirects and migration handled'] },
+  { k: 'Needs a rethink', t: 'Rebuild with SEO first', d: 'When the site itself is the limit.', feat: false, cta: 'Talk it through', li: ['Restructured pages and navigation', 'Redesigned for speed and usability', 'Redirects and migration handled'] },
 ];
-
+const layers = ['Search visibility', 'Content', 'Structure', 'Speed', 'Clean code'];
 ---
-
-<LirenLayout metadata={metadata} pageClass="svc-page">
+<LirenLayout metadata={metadata} pageClass="svc-page wd-page">
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <span class="pill-tag">SEO + web development</span>
-        <h1 class="page-hero-title serif">Here for SEO? <em>Start with your website.</em></h1>
-        <p class="page-lead">Rankings are built on speed, structure and clean code. We fix the website, then the search. One team. One plan.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href={enquiryLink}>Get a free website + SEO review <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="#versus">See why <span aria-hidden="true">↓</span></a>
+    <section class="wd-hero">
+      <div class="wrap wd-hero-grid">
+        <div>
+          <span class="pill-tag">SEO + web development</span>
+          <h1 class="wd-h1">Here for SEO? Start with your <span class="hand">website.</span></h1>
+          <p class="wd-lead">Rankings are built on speed, structure and clean code. We fix the website, then the search.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href={enquiryLink}>Get a free website + SEO review <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#versus">See why <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="eyebrow wd-note">No giant proposal. Just a conversation.</div>
         </div>
-        <div class="eyebrow svc-since">No giant proposal. Just a conversation.</div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="why">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">The uncomfortable truth</span>
-          <h2 class="svc-h2">SEO can’t outrun <em>a weak website.</em></h2>
-          <p class="page-lead">Keywords and content only go as far as the site underneath can carry them. We build websites, so we know what SEO needs from them.</p>
-        </div>
-        <div class="svc-cards c3">
-          {problems.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </article>
-          ))}
-        </div>
-        <ul class="svc-stats rv">{stats.map((s) => <li><b>{s.n}</b>{s.l}</li>)}</ul>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="versus">
-      <div class="wrap svc-duo">
-        <div class="svc-copy rv">
-          <span class="pill-tag">The Top League approach</span>
-          <h2 class="svc-h2">SEO is part of the build, <em>not a patch on top.</em></h2>
-          <p class="page-lead">Most SEO starts after the website is finished. Ours starts before it’s designed.</p>
-        </div>
-        <div class="svc-compare">
-          <article class="cmp rv">
-            <div class="lab">SEO on its own</div>
-            <h3>Fix it from the outside</h3>
-            <ul>{oldWay.map((t) => <li><span class="mk" aria-hidden="true">×</span>{t}</li>)}</ul>
-          </article>
-          <article class="cmp ours rv">
-            <div class="lab">SEO + development</div>
-            <h3>Build it right from the inside</h3>
-            <ul>{newWay.map((t) => <li><span class="mk" aria-hidden="true">✓</span>{t}</li>)}</ul>
-          </article>
+        <div class="wd-art sv-art" aria-hidden="true">
+          <span class="dot"></span>
+          <div class="scrawl">Rankings sit on top.
+            <svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6c18 2 34 8 46 26M50 32l-12-3M50 32l-2-12"/></svg>
+          </div>
+          <div class="sv-stack">
+            {layers.map((l, i) => <div class={`sl${i === 0 ? ' top' : ''}`}><span>{l}</span><i>{String(layers.length - i).padStart(2, '0')}</i></div>)}
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="foundations">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">SEO from the development side</span>
-          <h2 class="svc-h2">Four things rankings <em>quietly depend on.</em></h2>
-        </div>
-        <div class="svc-cards">
-          {four.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-band" id="after-launch">
-      <div class="wrap svc-duo">
+    <section class="wd-alt" id="why">
+      <div class="wrap wd-split">
         <div class="rv">
-          <div class="eyebrow">After launch</div>
-          <h2 class="svc-h2">Launch is where <em>SEO starts.</em></h2>
-          <p class="page-lead">Search keeps changing. So does your business. We stay on after launch.</p>
-          <a class="btn btn-accent" href={enquiryLink}>Book a free consultation <span aria-hidden="true">↗</span></a>
+          <span class="pill-tag">The uncomfortable truth</span>
+          <h2 class="wd-h2">SEO can’t outrun <em>a weak website.</em></h2>
+          <p class="lede">Keywords and content only go as far as the site underneath can carry them. We build websites, so we know what SEO needs from them.</p>
+          <a class="btn btn-primary" href={enquiryLink}>Get a free review <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="steps">
-          {loop.map((s) => (
-            <article class="step rv">
-              <span class="sn">{s.n}</span>
-              <div><h3>{s.title}</h3><p>{s.text}</p></div>
-            </article>
+        <div class="wd-list rv">
+          {problems.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.title}<span class="pm" aria-hidden="true"></span></summary>
+              <div class="body"><p>{f.text}</p></div>
+            </details>
           ))}
-          <p class="svc-band-note">Same team. Same website. Better every month.</p>
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="paths">
+    <section class="sv-stats" id="proof">
+      <div class="wrap">
+        <ul>{stats.map((s) => <li class="rv"><b class="serif">{s.n}</b><span>{s.l}</span></li>)}</ul>
+        <p class="rv">One team builds it. The same team looks after it.</p>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="versus">
+      <div class="wrap wd-split">
+        <div class="rv">
+          <span class="pill-tag">The Top League approach</span>
+          <h2 class="wd-h2">SEO is part of the build, <em>not a patch on top.</em></h2>
+          <p class="lede">Most SEO starts after the website is finished. Ours starts before it’s designed.</p>
+        </div>
+        <div class="wd-vs rv">
+          <div class="no"><h3>SEO on its own</h3><ul>{oldWay.map((t) => <li><span aria-hidden="true">×</span>{t}</li>)}</ul></div>
+          <div><h3>SEO + development</h3><ul>{newWay.map((t) => <li><span aria-hidden="true">✓</span>{t}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-alt wd-gap" id="foundations">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">SEO from the development side</span>
+          <h2 class="wd-h2">Four things rankings <em>quietly depend on.</em></h2>
+        </div>
+        <div class="wd-steps">
+          {four.map((s, i) => (
+            <article class="wd-step rv">
+              <svg viewBox="0 0 64 64" aria-hidden="true" set:html={icons[i]}></svg>
+              <span class="no">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="after-launch">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">After launch</span>
+          <h2 class="wd-h2">Launch is where <em>SEO starts.</em></h2>
+          <p class="lede">Search keeps changing. So does your business. We stay on after launch.</p>
+        </div>
+        <div class="sv-loop">
+          {loop.map((s) => (
+            <article class="rv"><span>{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></article>
+          ))}
+        </div>
+        <p class="sv-loop-note rv">Same team. Same website. Better every month.</p>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="paths">
       <div class="wrap">
         <div class="svc-head rv">
           <span class="pill-tag">Where are you starting from?</span>
@@ -176,7 +187,7 @@ const paths = [
       <div class="wrap cta-soft-in rv">
         <span class="pill-tag">Let’s talk</span>
         <h2 class="serif cta-heading">Rethink your <em>SEO strategy.</em></h2>
-        <p class="page-lead">No giant proposal. Tell us about your website and your goals. We’ll show you what to fix first.</p>
+        <p class="page-lead">No giant proposal. Tell us about your website and goals. We’ll show you what to fix first.</p>
         <div class="acts"><a class="btn btn-primary" href={enquiryLink}>Book a free consultation <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
