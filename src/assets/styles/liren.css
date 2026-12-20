@@ -510,3 +510,8 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-rad
 @media(max-width:767px){.wd-sec{padding-top:88px}.wd-alt{padding:88px 0}.wd-hero{padding:56px 0 88px}.wd-quote{padding:88px 0}.wd-head{margin-bottom:48px}.wd-case{margin-top:64px;gap:28px}.wd-page .cta-soft{padding:88px 0 72px}.wd-page .svc-related{padding-bottom:88px}.wd-art .phone,.wd-art .dot,.wd-art .hatch,.wd-art .scrawl{display:none}.wd-art{aspect-ratio:auto}.wd-art .main{position:static;width:100%}.wd-list summary{font-size:19px}.wd-case h3{font-size:28px}.wd-page .svc-head{margin-bottom:48px}}
 .wd-gap{margin-top:140px}
 @media(max-width:767px){.wd-gap{margin-top:88px}}
+
+/* footer: visible columns on desktop, accordion on mobile */
+.ftd .ct{margin-top:14px;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.ftd .ct a{color:var(--ink)}
+@media(min-width:861px){.ft{padding-top:56px}.ftd summary{cursor:default;padding:0 0 36px}.ftd .tg{display:none}.ftd .g{padding:0 0 48px;gap:56px;grid-template-columns:1.5fr 1fr 1fr 1.4fr;border-top:1px solid var(--line);padding-top:40px}.ftd .logo .tl-logo{width:132px}}
