@@ -1,28 +1,57 @@
 ---
 import LirenLogo from './LirenLogo.astro';
+const year = new Date().getFullYear();
+const services = [
+  ['Website development', '/website-development/'],
+  ['Article writing', '/seo-article-writing/'],
+  ['SEO copywriting', '/seo-copywriting/'],
+  ['Product descriptions', '/product-description-writing/'],
+  ['SEO services', '/seo-services/'],
+];
+const company = [
+  ['About', '/about-us/'],
+  ['Blog', '/blog/'],
+  ['Contact', '/contact/'],
+];
+const legal = [
+  ['Privacy policy', '/privacy/'],
+  ['Terms of service', '/terms/'],
+];
 ---
-<footer class="ft">
+<footer class="site-ft">
   <div class="wrap">
-    <details class="ftd">
-      <summary><span class="l"><a class="logo" href="/" aria-label="Top League Technologies, home"><LirenLogo /></a><span class="loc">Bhubaneswar, Odisha</span></span><span class="tg">Menu &amp; address<span class="pm" aria-hidden="true"></span></span></summary>
-      <div class="g">
-        <div><p class="d">Websites, content and SEO for small businesses in Bhubaneswar and beyond. Content writing since 2006. Top League since 2010.</p></div>
-        <div><h4>Services</h4><ul><li><a href="/website-development/">Website development</a></li><li><a href="/seo-article-writing/">Article writing</a></li><li><a href="/seo-copywriting/">SEO copywriting</a></li><li><a href="/product-description-writing/">Product descriptions</a></li><li><a href="/seo-services/">SEO services</a></li></ul></div>
-        <div><h4>Company</h4><ul><li><a href="/about-us/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/whatsapp/">WhatsApp</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
-        <div><h4>Studio</h4><address>Plot No. 281, B5, Ghanshyam Enclave, Mayfair Lagoon Road, Jayadev Vihar, Bhubaneswar 751013, Odisha</address><p class="ct"><a href="mailto:hello@topleaguetech.com">hello@topleaguetech.com</a><br /><a href="tel:+919439580258">+91 94395 80258</a></p></div>
+    <div class="sf-top">
+      <div>
+        <span class="sf-live"><span class="dot" aria-hidden="true"></span>Replies within 24 business hours</span>
+        <h2 class="sf-cta serif">Have something <em>in mind?</em></h2>
       </div>
-    </details>
-    <div class="b"><span>© Top League Technologies. All rights reserved.</span><span><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy Policy</a></span></div>
+      <div class="sf-mail">
+        <a href="mailto:hello@topleaguetech.com">hello@topleaguetech.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 14 14"><path d="M3 11 L11 3 M5 3 H11 V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        <p>Tell us a little about it. We typically reply within 24 business hours.</p>
+      </div>
+    </div>
+
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a class="logo" href="/" aria-label="Top League Technologies, home"><LirenLogo /></a>
+        <p>Websites, content and SEO for small businesses in Bhubaneswar and beyond. Content writing since 2006. Top League since 2010.</p>
+      </div>
+      <nav aria-label="Services"><h3>Services</h3><ul>{services.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
+      <nav aria-label="Company"><h3>Company</h3><ul>{company.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
+      <nav aria-label="Legal"><h3>Legal</h3><ul>{legal.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
+      <div class="sf-studio">
+        <h3>Studio</h3>
+        <address>
+          <span>Plot No. 281, B5, Ghanshyam Enclave, Mayfair Lagoon Road, Jayadev Vihar, Bhubaneswar 751013, Odisha</span>
+          <a href="tel:+919439580258">+91 94395 80258</a>
+          <a href="/whatsapp/">WhatsApp</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="sf-bottom">
+      <div>© {year} Top League Technologies. All rights reserved.</div>
+      <div>Bhubaneswar, Odisha, India</div>
+    </div>
   </div>
 </footer>
-<script is:inline>
-  (function () {
-    var d = document.querySelector('.ftd');
-    if (!d) return;
-    var mq = matchMedia('(min-width: 861px)');
-    function sync() { if (mq.matches) d.open = true; }
-    sync();
-    mq.addEventListener('change', function (e) { d.open = e.matches; });
-    d.querySelector('summary').addEventListener('click', function (e) { if (mq.matches) e.preventDefault(); });
-  })();
-</script>
