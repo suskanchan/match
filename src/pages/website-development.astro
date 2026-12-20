@@ -1,5 +1,8 @@
 ---
 import LirenLayout from '~/layouts/LirenLayout.astro';
+import { Image } from 'astro:assets';
+import decyphrShot from '~/assets/images/work/decyphr.webp';
+import purbaghatShot from '~/assets/images/work/purbaghat-masala.webp';
 
 const metadata = {
   title: 'Small Business Website Development',
@@ -8,19 +11,6 @@ const metadata = {
 };
 
 const quoteLink = '/contact/';
-
-const stats = [
-  { n: 'Scalable', l: 'Grows with your business' },
-  { n: 'Quick', l: 'Fast-paced turnaround' },
-  { n: 'Found', l: 'SEO-minded from day one' },
-  { n: 'Looked after', l: 'Updates and security' },
-];
-
-const why = [
-  { n: '01', type: 'Brand', title: 'Built around your business', text: 'Not a template with your logo dropped in. We work with you page by page, from imagery to colour palette, so the site looks and feels like your brand.' },
-  { n: '02', type: 'Search', title: 'Made to be found', text: 'Fast-loading, mobile-friendly pages with on-page SEO set up from the start, so search engines and visitors both understand what you offer.' },
-  { n: '03', type: 'Care', title: 'Looked after afterwards', text: 'We handle updates and security so your site stays safe, current and worry-free, with direct access to the team when you need help.' },
-];
 
 const usual = [
   'A generic template with your logo dropped in',
@@ -35,20 +25,26 @@ const better = [
   'Clear scope. No hidden costs. No upsells.',
 ];
 
+const icons = [
+  '<path d="M20 8h24v48H20z"/><path d="M27 8v-3h10v3M27 24h10M27 32h10M27 40h6"/>',
+  '<path d="M12 52l6-18L44 8l12 12-26 26z"/><path d="M38 14l12 12M12 52l12-4"/>',
+  '<path d="M22 20L10 32l12 12M42 20l12 12-12 12M36 14L28 50"/>',
+  '<path d="M32 8c10 6 14 16 12 30H20C18 24 22 14 32 8z"/><circle cx="32" cy="26" r="4"/><path d="M20 38l-8 10 10-2M44 38l8 10-10-2M28 46v10M36 46v10"/>',
+];
 const steps = [
-  { n: '01', title: 'Understand your business', text: 'We start with a requirements analysis: what you do, who you want to reach, and what the website needs to achieve for you.' },
-  { n: '02', title: 'Design it with you', text: 'We work through the site page by page with you, choosing imagery and refining the colour palette until it fits your brand.' },
-  { n: '03', title: 'Build for speed and search', text: 'We build a fast, mobile-friendly site with on-page SEO and a contact page designed to turn visitors into enquiries.' },
-  { n: '04', title: 'Launch and look after it', text: 'We take the site live, then keep it updated and secure for the support period you choose.' },
+  { n: '01', title: 'Understand your business', text: 'A requirements analysis first: what you do, who you want to reach, what the site must achieve.' },
+  { n: '02', title: 'Design it with you', text: 'Page by page. Imagery and colour palette refined until it fits your brand.' },
+  { n: '03', title: 'Build for speed and search', text: 'Fast, mobile-friendly, with on-page SEO and a contact page built to bring enquiries.' },
+  { n: '04', title: 'Launch and look after it', text: 'We take it live, then keep it updated and secure for your support period.' },
 ];
 
 const included = [
-  { n: '01', type: 'Design', title: 'Design to fit your brand', text: 'From limited customisation to a fully custom theme, depending on the package you choose.' },
-  { n: '02', type: 'Devices', title: 'Mobile-friendly', text: 'Your site looks and works well on phones, tablets and desktops.' },
-  { n: '03', type: 'Speed', title: 'Fast-loading', text: 'Speed and performance are part of the build, not an afterthought.' },
-  { n: '04', type: 'Search', title: 'On-page SEO', text: 'Titles, descriptions, headings and structure set up for the pages in your package.' },
-  { n: '05', type: 'Enquiries', title: 'A contact page that works', text: 'A clear way for visitors to reach you, set up so enquiries actually arrive.' },
-  { n: '06', type: 'Support', title: 'Maintenance and support', text: 'Updates, security and help from the people who built your site.' },
+  { title: 'Design to fit your brand', text: 'From limited customisation to a fully custom theme, depending on your package.' },
+  { title: 'Mobile-friendly', text: 'Looks and works well on phones, tablets and desktops.' },
+  { title: 'Fast-loading', text: 'Speed is part of the build, not an afterthought.' },
+  { title: 'On-page SEO', text: 'Titles, descriptions, headings and structure set up for the pages in your package.' },
+  { title: 'A contact page that works', text: 'A clear way to reach you, set up so enquiries actually arrive.' },
+  { title: 'Maintenance and support', text: 'Updates, security and help from the people who built your site.' },
 ];
 
 const plans = [
@@ -58,8 +54,8 @@ const plans = [
 ];
 
 const work = [
-  { n: '01', type: 'Custom WordPress child theme', title: 'Purbaghat Masala', text: 'The client wanted a unique online presence, not a generic template. We built a custom child theme and worked with them page by page on imagery and the colour palette to match the brand.' },
-  { n: '02', type: 'IT consultancy website', title: 'Decyphr', text: 'After a requirements analysis, we built an optimised site focused on speed and performance, covering theme selection, contact page optimisation and ongoing maintenance of the whole digital presence.' },
+  { img: decyphrShot, alt: 'Decyphr website home page', kind: 'IT consultancy website', title: 'Decyphr', text: 'Requirements analysis first. Then a fast, optimised site, with theme, contact page and ongoing maintenance.', href: 'https://decyphr.com/' },
+  { img: purbaghatShot, alt: 'Purbaghat Masala website home page', kind: 'Custom WordPress child theme', title: 'Purbaghat Masala', text: 'A brand, not a template. A custom child theme, built page by page around imagery and colour.', href: 'https://asnagrofoods.com/' },
 ];
 
 const faqs = [
@@ -81,102 +77,121 @@ const serviceLinks = [
   { href: '/seo-article-writing/', text: 'SEO article writing' },
 ];
 ---
-
-<LirenLayout metadata={metadata} pageClass="svc-page">
+<LirenLayout metadata={metadata} pageClass="svc-page wd-page">
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <span class="pill-tag">Website development</span>
-        <h1 class="page-hero-title serif">Websites that work for <em>your business.</em></h1>
-        <p class="page-lead">Custom WordPress websites for small businesses: built around your brand, fast on every device, and set up for search from day one.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href={quoteLink}>Get a free quote <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="#packages">See packages <span aria-hidden="true">↓</span></a>
+    <section class="wd-hero">
+      <div class="wrap wd-hero-grid">
+        <div>
+          <span class="pill-tag">Website development</span>
+          <h1 class="wd-h1">Websites that work for your <span class="hand">business.</span></h1>
+          <p class="wd-lead">WordPress sites for small businesses. Fast. Findable. Looked after.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href={quoteLink}>Get a free quote <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#packages">See packages <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="eyebrow wd-note">Clear scope. No hidden costs. Reply within 24 hours.</div>
         </div>
-        <div class="eyebrow svc-since">Clear scope. No hidden costs. Typically we reply within 24 hours.</div>
-        <ul class="svc-stats">{stats.map((s) => <li><b>{s.n}</b>{s.l}</li>)}</ul>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="why">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">What sets us apart</span>
-          <h2 class="svc-h2">A website is the start of your online presence, <em>not the finish.</em></h2>
-          <p class="page-lead">A good site looks right, loads quickly, gets found and stays healthy. We build all four into every project.</p>
-        </div>
-        <div class="svc-cards c3">
-          {why.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </article>
-          ))}
+        <div class="wd-art" aria-hidden="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="hatch" aria-hidden="true"></span>
+          <div class="scrawl" aria-hidden="true">Real sites. Built by us.
+            <svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6c18 2 34 8 46 26M50 32l-12-3M50 32l-2-12"/></svg>
+          </div>
+          <div class="wd-frame main">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <Image src={decyphrShot} alt="Decyphr website, built by Top League" widths={[480, 720, 960]} sizes="(min-width: 1024px) 480px, 92vw" loading="eager" />
+          </div>
+          <div class="phone">
+            <Image src={purbaghatShot} alt="Purbaghat Masala website on a phone" widths={[240, 360, 480]} sizes="160px" loading="eager" />
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="versus">
-      <div class="wrap svc-duo">
-        <div class="svc-copy rv">
-          <span class="pill-tag">The Top League approach</span>
-          <h2 class="svc-h2">Personal service, clear pricing, <em>and a site that’s yours.</em></h2>
-          <p class="page-lead">You deal directly with the people building your website, and you know what you’re getting before we start.</p>
-        </div>
-        <div class="svc-compare">
-          <article class="cmp rv">
-            <div class="lab">The usual way</div>
-            <h3>Websites that disappoint</h3>
-            <ul>{usual.map((t) => <li><span class="mk" aria-hidden="true">×</span>{t}</li>)}</ul>
-          </article>
-          <article class="cmp ours rv">
-            <div class="lab">The Top League approach</div>
-            <h3>A website that does its job</h3>
-            <ul>{better.map((t) => <li><span class="mk" aria-hidden="true">✓</span>{t}</li>)}</ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-band" id="approach">
-      <div class="wrap svc-duo">
+    <section class="wd-alt" id="included">
+      <div class="wrap wd-split">
         <div class="rv">
-          <div class="eyebrow">How we work</div>
-          <h2 class="svc-h2">From first conversation to <em>a live website.</em></h2>
-          <p class="page-lead">A simple process, with you involved at every step.</p>
-          <a class="btn btn-accent" href={quoteLink}>Get a free quote <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="steps">
-          {steps.map((s) => (
-            <article class="step rv">
-              <span class="sn">{s.n}</span>
-              <div><h3>{s.title}</h3><p>{s.text}</p></div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="included">
-      <div class="wrap">
-        <div class="svc-head rv">
           <span class="pill-tag">What’s included</span>
-          <h2 class="svc-h2">Everything a small business website <em>needs to get going.</em></h2>
+          <h2 class="wd-h2">Everything a small business site <em>needs to get going.</em></h2>
+          <p class="lede">A site that looks right, loads quickly, gets found and stays healthy.</p>
+          <a class="btn btn-primary" href={quoteLink}>Get a free quote <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="svc-cards c3">
+        <div class="wd-list rv">
           {included.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+            <details open={i === 0}>
+              <summary>{f.title}<span class="pm" aria-hidden="true"></span></summary>
+              <div class="body"><p>{f.text}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-quote" id="proof">
+      <div class="wrap rv">
+        <blockquote>“Over the last six years, Top League have exceeded my expectations and delighted me with their personalized service in maintaining my professional and other websites.”</blockquote>
+        <p class="by"><strong>Prof. Uday Damodaran</strong>Faculty, IIM Udaipur</p>
+        <a class="btn btn-accent" href={quoteLink}>Get a free quote <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="work">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">Recent work</span>
+          <h2 class="wd-h2">Websites we’ve built <em>for real businesses.</em></h2>
+        </div>
+        {work.map((w, i) => (
+          <article class={`wd-case rv${i % 2 ? ' flip' : ''}`}>
+            <div class="wd-frame">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <Image src={w.img} alt={w.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 700px, 92vw" loading="lazy" />
+            </div>
+            <div>
+              <div class="kind">{w.kind}</div>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+              <a class="go" href={w.href} target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="wd-alt wd-gap" id="approach">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">How we work</span>
+          <h2 class="wd-h2">From first conversation to <em>a live website.</em></h2>
+        </div>
+        <div class="wd-steps">
+          {steps.map((s, i) => (
+            <article class="wd-step rv">
+              <svg viewBox="0 0 64 64" aria-hidden="true" set:html={icons[i]}></svg>
+              <span class="no">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="packages">
+    <section class="wd-sec" id="versus">
+      <div class="wrap wd-split">
+        <div class="rv">
+          <span class="pill-tag">The Top League approach</span>
+          <h2 class="wd-h2">Personal service. Clear pricing. <em>A site that’s yours.</em></h2>
+          <p class="lede">You deal directly with the people building your website, and you know what you’re getting before we start.</p>
+        </div>
+        <div class="wd-vs rv">
+          <div class="no"><h3>The usual way</h3><ul>{usual.map((t) => <li><span aria-hidden="true">×</span>{t}</li>)}</ul></div>
+          <div><h3>The Top League way</h3><ul>{better.map((t) => <li><span aria-hidden="true">✓</span>{t}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="packages">
       <div class="wrap">
         <div class="svc-head rv">
           <span class="pill-tag">Website packages</span>
@@ -187,7 +202,6 @@ const serviceLinks = [
           {plans.map((p) => (
             <article class={`pc rv${p.featured ? ' rec' : ''}`}>
               <div class="k">{p.name}{p.featured && <span class="rec-t">Popular</span>}</div>
-              <h3>{p.name} website</h3>
               <p class="cap">{p.text}</p>
               <div class="price">{p.price}</div>
               <a class="btn" href={quoteLink}>Get started <span aria-hidden="true">↗</span></a>
@@ -198,41 +212,7 @@ const serviceLinks = [
       </div>
     </section>
 
-    <section class="svc-sec" id="work">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">Recent work</span>
-          <h2 class="svc-h2">Websites we’ve built <em>for real businesses.</em></h2>
-        </div>
-        <div class="svc-work">
-          {work.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="proof">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">Client words</span>
-          <h2 class="svc-h2">Good work is <em>remembered.</em></h2>
-        </div>
-        <div class="svc-proof">
-          <figure class="pq feat rv">
-            <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>Over the last six years, Top League have exceeded my expectations and delighted me with their personalized service in maintaining my professional and other websites.</blockquote>
-            <figcaption><span class="av" aria-hidden="true">U</span><span class="who"><strong>Prof. Uday Damodaran</strong><span>Faculty, IIM Udaipur</span></span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="faq">
+    <section class="wd-sec" id="faq">
       <div class="wrap">
         <div class="svc-head rv">
           <span class="pill-tag">Questions</span>
