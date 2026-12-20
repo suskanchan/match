@@ -1,0 +1,44 @@
+---
+import LirenCrumbs from '~/components/liren/LirenCrumbs.astro';
+import { getCategoryList, categoryColor } from '~/utils/blogMeta';
+import { getBlogPermalink, getPermalink } from '~/utils/permalinks';
+
+export interface Props {
+  pill: string;
+  crumbs: Array<{ text: string; href?: string }>;
+  lead?: string;
+  meta?: string;
+  /** Which category chip is current: 'all', a category slug, or none. */
+  active?: string;
+  chips?: boolean;
+}
+const { pill, crumbs, lead, meta, active, chips = true } = Astro.props;
+const categories = chips ? await getCategoryList() : [];
+const total = categories.reduce((n, c) => n + c.count, 0);
+---
+
+<section class="bl-hero">
+  <div class="wrap">
+    <LirenCrumbs items={crumbs} />
+    <span class="pill-tag">{pill}</span>
+    <h1 class="wd-h1 bl-h1"><slot /></h1>
+    {lead && <p class="wd-lead">{lead}</p>}
+    {meta && <p class="bl-meta">{meta}</p>}
+    {
+      chips && (
+        <nav class="bl-chips" aria-label="Blog categories">
+          <a href={getBlogPermalink()} aria-current={active === 'all' ? 'page' : undefined}>
+            All<b>{total}</b>
+          </a>
+          {categories.map((c) => (
+            <a href={getPermalink(c.slug, 'category')} aria-current={active === c.slug ? 'page' : undefined}>
+              <i style={`background:${categoryColor(c.title)}`} aria-hidden="true" />
+              {c.title}
+              <b>{c.count}</b>
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
+</section>

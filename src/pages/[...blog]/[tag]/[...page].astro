@@ -1,12 +1,12 @@
-
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 import { blogTagRobots, getStaticPathsBlogTag } from '~/utils/blog';
 
-import SxBlogShell from '~/components/sx/SxBlogShell.astro';
-import SxBlogHero from '~/components/sx/SxBlogHero.astro';
-import BlogList from '~/components/blog/List.astro';
-import Pagination from '~/components/blog/Pagination.astro';
+import LirenLayout from '~/layouts/LirenLayout.astro';
+import BlogHero from '~/components/liren/BlogHero.astro';
+import BlogGrid from '~/components/liren/BlogGrid.astro';
+import BlogPager from '~/components/liren/BlogPager.astro';
+import BlogCta from '~/components/liren/BlogCta.astro';
 import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
 
 export const prerender = true;
@@ -44,19 +44,34 @@ const metadata = {
     follow: blogTagRobots?.follow,
   },
 };
+const total = page.total ?? page.data.length;
 ---
 
-<SxBlogShell metadata={metadata}>
-  <SxBlogHero
-    pill="Tag"
-    title={tag.title}
-    crumbs={breadcrumbs}
-  />
+<LirenLayout metadata={metadata} pageClass="bl-page">
+  <Fragment slot="head">
+    {page.url.prev && <link rel="prev" href={page.url.prev} />}
+    {page.url.next && <link rel="next" href={page.url.next} />}
+  </Fragment>
 
-  <section class="sx-section">
-    <div class="sx-wrap">
-      <BlogList posts={page.data} />
-      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
-    </div>
-  </section>
-</SxBlogShell>
+  <main id="main">
+    <BlogHero
+      pill="Tag"
+      crumbs={breadcrumbs}
+      lead={`Articles tagged ${tag.title}.`}
+      meta={`${total} ${total === 1 ? 'article' : 'articles'}`}
+      chips={false}
+    >
+      {tag.title.charAt(0).toUpperCase() + tag.title.slice(1)}
+    </BlogHero>
+
+    <section class="bl-sec">
+      <div class="wrap">
+        <BlogGrid posts={page.data} />
+        <BlogPager prevUrl={page.url.prev} nextUrl={page.url.next} current={currentPage} last={page.lastPage} />
+        <p class="bl-back"><a href={getPermalink('/tags')}>← All tags</a></p>
+      </div>
+    </section>
+
+    <BlogCta />
+  </main>
+</LirenLayout>

@@ -1,13 +1,14 @@
-
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 import { blogCategoryRobots, getStaticPathsBlogCategory } from '~/utils/blog';
 
-import SxBlogShell from '~/components/sx/SxBlogShell.astro';
-import SxBlogHero from '~/components/sx/SxBlogHero.astro';
-import BlogList from '~/components/blog/List.astro';
-import Pagination from '~/components/blog/Pagination.astro';
+import LirenLayout from '~/layouts/LirenLayout.astro';
+import BlogHero from '~/components/liren/BlogHero.astro';
+import BlogGrid from '~/components/liren/BlogGrid.astro';
+import BlogPager from '~/components/liren/BlogPager.astro';
+import BlogCta from '~/components/liren/BlogCta.astro';
 import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
+import { categoryInfo } from '~/utils/blogMeta';
 
 export const prerender = true;
 
@@ -38,43 +39,45 @@ const breadcrumbs = [
     : [{ text: category.title }]),
 ];
 
-const categoryDescriptions: Record<string, string> = {
-  'Content Marketing':
-    'Planning and strategy for small-business content: blog ideas, editorial calendars, useful formats and ways to measure results.',
-  'Content Writing':
-    'Guidance on writing useful web content, from research and structure to editing, clarity and audience-focused articles.',
-  Copywriting:
-    'Advice on website copy, headlines, product messaging and calls to action that help turn readers into enquiries.',
-  SEO: 'Practical SEO guidance for small businesses, covering keywords, local search, technical basics and useful content.',
-  Website:
-    'Guides to website planning, landing pages, usability and improvements that help small-business sites work better.',
-  WordPress:
-    'WordPress guidance for business websites, including plugins, hosting, security, performance and maintenance.',
-};
+const description =
+  categoryInfo[category.title]?.description ??
+  `Explore ${category.title} articles from Top League Technologies, with practical guidance for small businesses.`;
 
 const metadata = {
   title: `Category '${category.title}'${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
-  description:
-    categoryDescriptions[category.title] ??
-    `Explore ${category.title} articles from Top League Technologies, with practical guidance for small businesses.`,
+  description,
   robots: {
     index: blogCategoryRobots?.index,
     follow: blogCategoryRobots?.follow,
   },
 };
+const total = page.total ?? page.data.length;
 ---
 
-<SxBlogShell metadata={metadata}>
-  <SxBlogHero
-    pill="Category"
-    title={category.title}
-    crumbs={breadcrumbs}
-  />
+<LirenLayout metadata={metadata} pageClass="bl-page">
+  <Fragment slot="head">
+    {page.url.prev && <link rel="prev" href={page.url.prev} />}
+    {page.url.next && <link rel="next" href={page.url.next} />}
+  </Fragment>
 
-  <section class="sx-section">
-    <div class="sx-wrap">
-      <BlogList posts={page.data} />
-      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
-    </div>
-  </section>
-</SxBlogShell>
+  <main id="main">
+    <BlogHero
+      pill="Category"
+      crumbs={breadcrumbs}
+      lead={description}
+      meta={`${total} ${total === 1 ? 'article' : 'articles'}`}
+      active={category.slug}
+    >
+      {category.title}
+    </BlogHero>
+
+    <section class="bl-sec">
+      <div class="wrap">
+        <BlogGrid posts={page.data} />
+        <BlogPager prevUrl={page.url.prev} nextUrl={page.url.next} current={currentPage} last={page.lastPage} />
+      </div>
+    </section>
+
+    <BlogCta />
+  </main>
+</LirenLayout>

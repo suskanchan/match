@@ -1,13 +1,12 @@
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 
-import SxBlogShell from '~/components/sx/SxBlogShell.astro';
-import SxBlogHero from '~/components/sx/SxBlogHero.astro';
-import BlogList from '~/components/blog/List.astro';
-import Pagination from '~/components/blog/Pagination.astro';
+import LirenLayout from '~/layouts/LirenLayout.astro';
+import BlogHero from '~/components/liren/BlogHero.astro';
+import BlogGrid from '~/components/liren/BlogGrid.astro';
+import BlogPager from '~/components/liren/BlogPager.astro';
+import BlogCta from '~/components/liren/BlogCta.astro';
 import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
-// import PostTags from "~/components/blog/Tags.astro";
-
 import { blogListRobots, getStaticPathsBlogList } from '~/utils/blog';
 
 export const prerender = true;
@@ -28,9 +27,6 @@ const breadcrumbs = [
     : [{ text: 'Blog' }]),
 ];
 
-// const allCategories = await findCategories();
-// const allTags = await findTags();
-
 const metadata = {
   title: `Blog${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
   description:
@@ -45,23 +41,29 @@ const metadata = {
 };
 ---
 
-<SxBlogShell metadata={metadata}>
+<LirenLayout metadata={metadata} pageClass="bl-page">
   <Fragment slot="head">
     {page.url.prev && <link rel="prev" href={page.url.prev} />}
     {page.url.next && <link rel="next" href={page.url.next} />}
   </Fragment>
 
-  <SxBlogHero
-    title="The"
-    accent="Blog"
-    subtitle="Notes on websites, content and search from the Top League team."
-    crumbs={breadcrumbs}
-  />
+  <main id="main">
+    <BlogHero
+      pill="Blog"
+      crumbs={breadcrumbs}
+      lead="Notes on websites, content and search from the Top League team."
+      active="all"
+    >
+      The <span class="hand">Blog</span>
+    </BlogHero>
 
-  <section class="sx-section">
-    <div class="sx-wrap">
-      <BlogList posts={page.data} featured={currentPage === 1} />
-      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
-    </div>
-  </section>
-</SxBlogShell>
+    <section class="bl-sec">
+      <div class="wrap">
+        <BlogGrid posts={page.data} featured={currentPage === 1} />
+        <BlogPager prevUrl={page.url.prev} nextUrl={page.url.next} current={currentPage} last={page.lastPage} />
+      </div>
+    </section>
+
+    <BlogCta />
+  </main>
+</LirenLayout>

@@ -1,0 +1,39 @@
+---
+import BlogCard from '~/components/liren/BlogCard.astro';
+import type { Post } from '~/types';
+
+export interface Props {
+  posts: Array<Post>;
+  /** Make the first post a large featured card (page 1 of the main blog). */
+  featured?: boolean;
+}
+const { posts, featured = false } = Astro.props;
+// With a featured first card, the rest sit in two columns. If that leaves a lone last card, it goes full width.
+const rest = featured ? posts.length - 1 : posts.length;
+const lastWide = rest % 2 === 1 && rest > 1;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="bl-empty">No posts yet. Please check back soon.</p>
+  ) : (
+    <>
+      <h2 class="bl-sr">Articles</h2>
+      <div class="bl-grid">
+        {posts.map((post, i) => {
+          const isFeature = featured && i === 0;
+          const isLoneLast = i === posts.length - 1 && (lastWide || (rest === 1 && !featured));
+          return (
+            <div class="rv">
+              <BlogCard
+                post={post}
+                variant={isFeature ? 'feature' : isLoneLast ? 'wide' : 'card'}
+                eager={i < 2}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </>
+  )
+}

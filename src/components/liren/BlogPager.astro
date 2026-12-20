@@ -1,0 +1,20 @@
+---
+export interface Props {
+  prevUrl?: string;
+  nextUrl?: string;
+  current?: number;
+  last?: number;
+}
+// URLs come from Astro's page.url, which already honours base and trailing slashes.
+const { prevUrl, nextUrl, current = 1, last = 1 } = Astro.props;
+---
+
+{
+  (prevUrl || nextUrl) && (
+    <nav class="bl-pager" aria-label="Pagination">
+      {prevUrl ? <a class="btn btn-ghost" href={prevUrl} rel="prev">← Newer posts</a> : <span />}
+      <span class="n">Page {current} of {last}</span>
+      {nextUrl ? <a class="btn btn-ghost" href={nextUrl} rel="next">Older posts →</a> : <span />}
+    </nav>
+  )
+}

@@ -1,0 +1,32 @@
+---
+import { getCanonical } from '~/utils/permalinks';
+
+export interface Props {
+  items: Array<{ text: string; href?: string }>;
+}
+const { items } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(({ text, href }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: text,
+    ...(href ? { item: String(getCanonical(href)) } : {}),
+  })),
+};
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {
+      items.map(({ text, href }, i) => (
+        <li>
+          {href && i < items.length - 1 ? <a href={href}>{text}</a> : <span aria-current="page">{text}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
