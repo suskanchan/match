@@ -23,17 +23,23 @@ const ours = [
 ];
 
 const formats = [
-  { n: '01', type: 'Blog content', title: 'SEO blog posts', text: 'Useful, search-focused posts that keep your blog relevant and give readers a reason to return.' },
-  { n: '02', type: 'Explainers', title: 'Informational articles', text: 'Clear explanations that answer questions, unpack concepts and help readers make informed decisions.' },
-  { n: '03', type: 'Practical content', title: 'How-to guides and tutorials', text: 'Step-by-step content that helps your audience understand how to do something.' },
-  { n: '04', type: 'Industry content', title: 'Industry-specific articles', text: 'Well-researched articles shaped around your sector, your audience and the questions that matter to them.' },
+  { title: 'SEO blog posts', text: 'Useful, search-focused posts that keep your blog relevant and give readers a reason to return.' },
+  { title: 'Informational articles', text: 'Clear explanations that answer questions, unpack concepts and help readers decide.' },
+  { title: 'How-to guides and tutorials', text: 'Step-by-step content that shows your audience how to do something.' },
+  { title: 'Industry-specific articles', text: 'Researched articles shaped around your sector, your audience and the questions that matter to them.' },
 ];
 
-const process = [
-  { n: '01', title: 'Understand the brief', text: 'We discuss your topic, audience, objectives, keywords and content requirements.' },
-  { n: '02', title: 'Research and structure', text: 'We explore the subject and organise the article around its purpose and the reader’s intent.' },
-  { n: '03', title: 'Write and refine', text: 'We develop the article with a clear structure, natural keyword integration and reader-friendly language.' },
-  { n: '04', title: 'Review and deliver', text: 'We proofread the content, incorporate agreed feedback and deliver the finished article.' },
+const icons = [
+  '<path d="M20 8h24v48H20z"/><path d="M27 8v-3h10v3M27 24h10M27 32h10M27 40h6"/>',
+  '<circle cx="28" cy="28" r="16"/><path d="M40 40l16 16M20 28h16M28 20v16"/>',
+  '<path d="M12 52l6-18L44 8l12 12-26 26z"/><path d="M38 14l12 12M12 52l12-4"/>',
+  '<path d="M10 34l14 14L54 16"/>',
+];
+const steps = [
+  { n: '01', title: 'Understand the brief', text: 'Your topic, audience, goals and keywords.' },
+  { n: '02', title: 'Research and structure', text: 'We explore the subject and shape the article around what the reader is looking for.' },
+  { n: '03', title: 'Write and refine', text: 'Clear structure. Natural keywords. Language your reader enjoys.' },
+  { n: '04', title: 'Review and deliver', text: 'We proofread, add your agreed feedback and hand over the finished article.' },
 ];
 
 const featured = {
@@ -47,129 +53,143 @@ const quiet = [
 ];
 
 const packages = [
-  { name: 'Basic', note: 'A practical starting point', price: '$320', articles: '5', delivery: '10 business days', featured: false },
-  { name: 'Standard', note: 'For a steady content plan', price: '$640', articles: '10', delivery: '20 business days', featured: true },
-  { name: 'Premium', note: 'For larger content plans', price: '$1,280', articles: '20', delivery: '40 business days', featured: false },
+  { name: 'Basic', note: 'A practical starting point.', price: '$320', articles: '5', delivery: '10 business days', featured: false },
+  { name: 'Standard', note: 'For a steady content plan.', price: '$640', articles: '10', delivery: '20 business days', featured: true },
+  { name: 'Premium', note: 'For larger content plans.', price: '$1,280', articles: '20', delivery: '40 business days', featured: false },
 ];
-
 ---
-
-<LirenLayout metadata={metadata} pageClass="svc-page">
+<LirenLayout metadata={metadata} pageClass="svc-page wd-page">
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <span class="pill-tag">SEO article writing</span>
-        <h1 class="page-hero-title serif">Good articles deserve to be <em>read.</em></h1>
-        <p class="page-lead">Well-researched, reader-focused articles that answer real questions and give your business something useful to say.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href="#packages">Explore packages <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="#approach">How we work <span aria-hidden="true">↓</span></a>
+    <section class="wd-hero">
+      <div class="wrap wd-hero-grid">
+        <div>
+          <span class="pill-tag">SEO article writing</span>
+          <h1 class="wd-h1">Good articles deserve to be <span class="hand">read.</span></h1>
+          <p class="wd-lead">Researched, reader-first articles that answer real questions.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href="#packages">Explore packages <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#approach">How we work <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="eyebrow wd-note">Content writing since 2006 · Top League since 2010</div>
         </div>
-        <div class="eyebrow svc-since">Content writing since 2006 · Top League since 2010</div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="why">
-      <div class="wrap svc-duo">
-        <div class="svc-copy rv">
-          <span class="pill-tag">A changing search landscape</span>
-          <h2 class="svc-h2">Publishing more content isn’t the goal. <em>Publishing better content is.</em></h2>
-          <p class="page-lead">Your audience has questions. Your articles should give them worthwhile answers.</p>
-          <p>Search engines have become better at understanding what people are looking for. Generic, keyword-filled articles are unlikely to make your business stand out.</p>
-          <p>You need content that understands the subject, addresses the reader’s intent and communicates ideas clearly. That’s where we come in.</p>
-        </div>
-        <div class="svc-compare">
-          <article class="cmp rv">
-            <div class="lab">Keyword-first</div>
-            <h3>Articles built around keywords</h3>
-            <ul>{usual.map((t) => <li><span class="mk" aria-hidden="true">×</span>{t}</li>)}</ul>
-          </article>
-          <article class="cmp ours rv">
-            <div class="lab">The Top League approach</div>
-            <h3>Articles built around readers</h3>
-            <ul>{ours.map((t) => <li><span class="mk" aria-hidden="true">✓</span>{t}</li>)}</ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="formats">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">What we write</span>
-          <h2 class="svc-h2">Different topics. Different purposes. <em>One focus on quality.</em></h2>
-          <p class="page-lead">Choose the kind of content that fits your audience and your goals.</p>
-        </div>
-        <div class="svc-cards">
-          {formats.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-band" id="approach">
-      <div class="wrap svc-duo">
-        <div class="rv">
-          <div class="eyebrow">How we work</div>
-          <h2 class="svc-h2">From your brief to <em>a finished article.</em></h2>
-          <p class="page-lead">A straightforward process. Clear communication at every stage.</p>
-          <a class="btn btn-accent" href={enquiryLink}>Talk about your content <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="steps">
-          {process.map((s) => (
-            <article class="step rv">
-              <span class="sn">{s.n}</span>
-              <div><h3>{s.title}</h3><p>{s.text}</p></div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="proof">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">Client feedback</span>
-          <h2 class="svc-h2">Good work is <em>remembered.</em></h2>
-          <p class="page-lead">A few words from clients who have worked with our content team.</p>
-        </div>
-        <div class="svc-proof">
-          <figure class="pq feat rv">
-            <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>{featured.quote}</blockquote>
-            <figcaption><span class="av" aria-hidden="true">{featured.name[0]}</span><span class="who"><strong>{featured.name}</strong><span>{featured.role}</span></span></figcaption>
-          </figure>
-          <div class="pq-side">
-            {quiet.map((q) => (
-              <figure class="pq rv">
-                <div class="stars" aria-label="5 out of 5">★★★★★</div>
-                <blockquote>{q.quote}</blockquote>
-                <figcaption><span class="av" aria-hidden="true">{q.name[0]}</span><span class="who"><strong>{q.name}</strong><span>{q.role}</span></span></figcaption>
-              </figure>
-            ))}
+        <div class="wd-art wa-art" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="hatch"></span>
+          <div class="scrawl">Research first.
+            <svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6c18 2 34 8 46 26M50 32l-12-3M50 32l-2-12"/></svg>
+          </div>
+          <div class="wd-frame main">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="wa-doc">
+              <div class="k">Article · 2,000 words</div>
+              <div class="t">A clear headline, written for one reader</div>
+              <i class="l w90"></i><i class="l w100"></i><i class="l w70"></i>
+              <i class="l hl w85"></i>
+              <i class="l w95"></i><i class="l w60"></i>
+              <div class="h"></div>
+              <i class="l w100"></i><i class="l w80"></i><i class="l w90"></i>
+            </div>
+          </div>
+          <div class="wa-brief">
+            <div class="k">The brief</div>
+            <div class="r"><span>Topic</span><i></i></div>
+            <div class="r"><span>Reader</span><i></i></div>
+            <div class="r"><span>Goal</span><i></i></div>
+            <div class="r"><span>Keywords</span><i></i></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="packages">
+    <section class="wd-alt" id="formats">
+      <div class="wrap wd-split">
+        <div class="rv">
+          <span class="pill-tag">What we write</span>
+          <h2 class="wd-h2">Different topics. <em>One focus on quality.</em></h2>
+          <p class="lede">Pick the kind of content that fits your audience and your goals.</p>
+          <a class="btn btn-primary" href={enquiryLink}>Talk about your content <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="wd-list rv">
+          {formats.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.title}<span class="pm" aria-hidden="true"></span></summary>
+              <div class="body"><p>{f.text}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-quote" id="proof">
+      <div class="wrap rv">
+        <blockquote>“{featured.quote}”</blockquote>
+        <p class="by"><strong>{featured.name}</strong>{featured.role}</p>
+        <a class="btn btn-accent" href={enquiryLink}>Discuss your project <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="why">
+      <div class="wrap wd-split">
+        <div class="rv">
+          <span class="pill-tag">A changing search landscape</span>
+          <h2 class="wd-h2">Better content beats <em>more content.</em></h2>
+          <p class="lede">Search engines understand readers better than ever. Generic, keyword-filled articles no longer stand out. Useful ones do.</p>
+        </div>
+        <div class="wd-vs rv">
+          <div class="no"><h3>Keyword-first</h3><ul>{usual.map((t) => <li><span aria-hidden="true">×</span>{t}</li>)}</ul></div>
+          <div><h3>Reader-first</h3><ul>{ours.map((t) => <li><span aria-hidden="true">✓</span>{t}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-alt wd-gap" id="approach">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">How we work</span>
+          <h2 class="wd-h2">From your brief to <em>a finished article.</em></h2>
+        </div>
+        <div class="wd-steps">
+          {steps.map((s, i) => (
+            <article class="wd-step rv">
+              <svg viewBox="0 0 64 64" aria-hidden="true" set:html={icons[i]}></svg>
+              <span class="no">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="feedback">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">Client feedback</span>
+          <h2 class="wd-h2">Good work is <em>remembered.</em></h2>
+        </div>
+        <div class="wa-quotes">
+          {quiet.map((q) => (
+            <figure class="rv">
+              <blockquote>“{q.quote}”</blockquote>
+              <figcaption><strong>{q.name}</strong>{q.role}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wd-sec" id="packages">
       <div class="wrap">
         <div class="svc-head rv">
           <span class="pill-tag">Writing packages</span>
-          <h2 class="svc-h2">Clear pricing. <em>Plenty of room to scale.</em></h2>
-          <p class="page-lead">Every package includes 2,000-word articles. Choose the volume that suits your content plan.</p>
+          <h2 class="svc-h2">Clear pricing. <em>Room to scale.</em></h2>
+          <p class="page-lead">Every package includes 2,000-word articles. Choose the volume that suits your plan.</p>
         </div>
         <div class="svc-pkg">
           {packages.map((p) => (
             <article class={`pc rv${p.featured ? ' rec' : ''}`}>
               <div class="k">{p.name}{p.featured && <span class="rec-t">Most chosen</span>}</div>
-              <h3>{p.note}</h3>
-              <p class="cap">Price per package</p>
+              <p class="cap">{p.note}</p>
               <div class="price">{p.price}</div>
               <a class="btn" href={enquiryLink}>Discuss this package <span aria-hidden="true">↗</span></a>
               <div class="rows">
@@ -180,15 +200,15 @@ const packages = [
             </article>
           ))}
         </div>
-        <p class="svc-note rv">Need a different volume or a recurring content plan? <a href={enquiryLink}>Talk to us about your requirements.</a></p>
+        <p class="svc-note rv">Need a different volume or a recurring plan? <a href={enquiryLink}>Talk to us about your requirements.</a></p>
       </div>
     </section>
 
     <section class="cta-soft" id="contact">
       <div class="wrap cta-soft-in rv">
         <span class="pill-tag">Let’s talk</span>
-        <h2 class="serif cta-heading">Have a topic in mind? Let’s make it <em>useful.</em></h2>
-        <p class="page-lead">Tell us what you want to communicate, who you’re trying to reach and what you want your content to achieve. We’ll help you take it from there.</p>
+        <h2 class="serif cta-heading">Let’s write something <em>useful.</em></h2>
+        <p class="page-lead">Tell us what you want to say, who you want to reach and what the content should achieve.</p>
         <div class="acts"><a class="btn btn-primary" href={enquiryLink}>Discuss your project <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>

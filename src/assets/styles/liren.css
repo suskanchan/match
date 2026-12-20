@@ -529,3 +529,27 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-rad
 
 /* plans: flat accordions, same as "In every plan" */
 details.cmp{background:none;border:0;border-radius:0;padding:0}
+
+/* article-writing page: hero art + quotes */
+.wa-art .main{width:84%}
+.wa-doc{padding:28px 30px 34px;background:var(--card)}
+.wa-doc .k{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wa-doc .t{margin:14px 0 22px;font:600 24px/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink);max-width:380px}
+.wa-doc .l{display:block;height:9px;margin-bottom:12px;border-radius:5px;background:var(--bg-3)}
+.wa-doc .l.hl{background:var(--accent)}
+.wa-doc .h{width:40%;height:12px;margin:26px 0 16px;border-radius:5px;background:var(--ink)}
+.wa-doc .w100{width:100%}.wa-doc .w95{width:95%}.wa-doc .w90{width:90%}.wa-doc .w85{width:85%}.wa-doc .w80{width:80%}.wa-doc .w70{width:70%}.wa-doc .w60{width:60%}
+.wa-brief{position:absolute;right:0;bottom:0;width:46%;padding:20px 22px 12px;background:var(--card);border:1px solid var(--line-strong);border-radius:16px;box-shadow:0 24px 44px -20px #14121066;transform:rotate(2deg)}
+.wa-brief .k{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.wa-brief .r{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line-strong);font:500 14px var(--sans);color:var(--ink)}
+.wa-brief .r span{flex:none;width:70px}
+.wa-brief .r i{flex:1;height:8px;border-radius:4px;background:var(--bg-3)}
+.wa-quotes{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.wa-quotes figure{margin:0;padding-top:28px;border-top:1px solid var(--ink)}
+.wa-quotes blockquote{margin:0;font:400 19px/1.6 var(--sans);color:var(--ink)}
+.wa-quotes figcaption{margin-top:24px;font-size:15px;color:var(--ink-2)}
+.wa-quotes figcaption strong{display:block;font-weight:600;color:var(--ink);font-size:17px}
+@media(max-width:1023px){.wa-quotes{grid-template-columns:1fr;gap:48px}}
+@media(max-width:767px){.wa-art .wa-brief{display:none}.wa-doc{padding:22px 20px 26px}.wa-doc .t{font-size:21px}}
+.wd-art .dot{height:auto;animation:none;box-shadow:none}
+@media(max-width:767px){.wa-art .main{width:100%}}
