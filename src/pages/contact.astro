@@ -1,7 +1,5 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
-import SxEffects from '~/components/sx/SxEffects.astro';
-import { Icon } from 'astro-icon/components';
+import LirenLayout from '~/layouts/LirenLayout.astro';
 
 const metadata = {
   title: 'Contact Us',
@@ -19,196 +17,119 @@ const phoneHref = '+919439580258';
 const formEndpoint = 'https://formspree.io/f/xjywyepr';
 
 const help = [
-  { k: '01 — Websites', t: 'Websites', d: 'Fast, thoughtful WordPress builds that are made to perform — not simply launch.' },
-  { k: '02 — Content', t: 'Content', d: 'Clear, useful content shaped around your customers, your voice and your search goals.' },
-  { k: '03 — SEO + Social', t: 'SEO + Social', d: 'Search visibility and campaigns that keep your business in front of the people looking for it.' },
-  { k: '04 — Care + Data', t: 'Care + Data', d: 'Maintenance, analytics, reporting and the everyday details that make digital feel effortless.' },
+  { n: '01', type: 'Websites', title: 'Websites', text: 'Fast, thoughtful WordPress builds that are made to perform, not simply launch.' },
+  { n: '02', type: 'Content', title: 'Content', text: 'Clear, useful content shaped around your customers, your voice and your search goals.' },
+  { n: '03', type: 'SEO + Social', title: 'SEO + Social', text: 'Search visibility and campaigns that keep your business in front of the people looking for it.' },
+  { n: '04', type: 'Care + Data', title: 'Care + Data', text: 'Maintenance, analytics, reporting and the everyday details that make digital feel effortless.' },
 ];
 
 const next = [
-  { dot: '1', k: 'STEP 1', t: 'Tell us about the business', d: 'Who you serve and what you want your online presence to do.' },
-  { dot: '2', k: 'STEP 2', t: 'Share the goal and the budget', d: 'No giant proposal. No unnecessary package. Just what you need.' },
-  { dot: '3', k: 'STEP 3', t: 'We work out the plan', d: 'We come back with a practical digital plan, built from there.' },
+  { n: '01', title: 'Tell us about the business', text: 'Who you serve and what you want your online presence to do.' },
+  { n: '02', title: 'Share the goal and the budget', text: 'No giant proposal. No unnecessary package. Just what you need.' },
+  { n: '03', title: 'We work out the plan', text: 'We come back with a practical digital plan, built from there.' },
 ];
 ---
 
-<Layout metadata={metadata} pageClass="product-description-page">
-  <SxEffects />
-
-  <div class="sx-page">
-    <div class="sx-progress" aria-hidden="true"><span></span></div>
-
-    <!-- 1. HERO -->
-    <section class="sx-hero">
-      <div class="sx-wrap sx-hero-grid">
-        <div class="sx-hero-copy">
-          <div class="sx-pill"><span class="sx-dot"></span> Contact</div>
-          <h1>
-            Let's
-            <span>Connect!</span>
-          </h1>
-          <p>Start with the business, the goal and the budget. We'll work out the digital plan from there.</p>
-          <div class="sx-actions">
-            <a class="sx-btn sx-btn-primary" href="#form">Write to us <i>↓</i></a>
-            <a class="sx-btn sx-btn-ghost" href={`mailto:${email}`}>Email directly <i>↗</i></a>
-          </div>
-          <div class="sx-note">Our support team typically responds within 24 business hours.</div>
+<LirenLayout metadata={metadata} pageClass="svc-page">
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="pill-tag">Contact</span>
+        <h1 class="page-hero-title serif">Let’s <em>Connect!</em></h1>
+        <p class="page-lead">Start with the business, the goal and the budget. We’ll work out the digital plan from there.</p>
+        <div class="svc-actions">
+          <a class="btn btn-primary" href="#form">Write to us <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href={`mailto:${email}`}>Email directly <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="eyebrow svc-since">Our support team typically responds within 24 business hours.</div>
+      </div>
+    </section>
 
-        <div class="sx-stage" role="img" aria-label="Illustration: a contact form with name, email and message fields.">
-          <div class="sx-win">
-            <div class="sx-win-bar"><i></i><i></i><i></i><span>{email}</span></div>
-            <div class="sx-win-body">
-              <span class="sx-chip" style="justify-self:start">New message</span>
-              <span class="sx-sk is-h w50"></span>
-              <span class="sx-sk w90"></span>
-              <div class="sx-box sx-hl" style="--hd:3s">
-                <span class="sx-sk w90"></span>
-                <span class="sx-sk w80"></span>
-                <span class="sx-sk w60"></span>
-              </div>
-              <span class="sx-sk is-btn" style="width:120px"></span>
+    <section class="svc-sec" id="form">
+      <div class="wrap">
+        <div class="svc-head rv">
+          <span class="pill-tag">Get in touch</span>
+          <h2 class="svc-h2">Drop us a <em>message today!</em></h2>
+          <p class="page-lead">Our support team typically responds within 24 business hours.</p>
+        </div>
+        <div class="ct-grid">
+          <dl class="ct-info rv">
+            <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
+            <div><dt>Phone</dt><dd><a href={`tel:${phoneHref}`}>{phone}</a></dd></div>
+            <div><dt>Location</dt><dd>Ghanshyam Enclave, Plot No. 281, B5, Mayfair Lagoon Road, Jayadev Vihar, Bhubaneswar, Odisha 751013, India. Serving clients across the globe.</dd></div>
+            <div><dt>Response time</dt><dd>Typically within 24 business hours.</dd></div>
+          </dl>
+          <form class="ct-form rv" id="contact-form" data-endpoint={formEndpoint} data-email={email} novalidate>
+            <div class="ct-field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required />
             </div>
-          </div>
-          <span class="sx-pin" style="right:-2%;top:8%"><b>1</b> Tell us what you need</span>
-          <span class="sx-pin" style="left:-2%;bottom:8%"><b>2</b> Reply within 24 business hours</span>
+            <div class="ct-field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="ct-field">
+              <label for="cf-topic">What is it about?</label>
+              <select id="cf-topic" name="topic">
+                <option value="">Choose one (optional)</option>
+                <option value="Website">Website</option>
+                <option value="Content">Content / Articles</option>
+                <option value="SEO">SEO</option>
+                <option value="Product Description">Product descriptions</option>
+                <option value="Other">Something else</option>
+              </select>
+            </div>
+            <div class="ct-field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="6" required></textarea>
+            </div>
+            <div class="ct-hp" aria-hidden="true">
+              <label>Leave this empty <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <button class="btn btn-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+            <p class="ct-note">By submitting this contact form, you acknowledge and agree to the collection of your personal information.</p>
+            <p class="ct-status" id="contact-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- 2. FORM + DETAILS -->
-    <section class="sx-section" id="form">
-      <div class="sx-wrap sx-two" style="align-items:start">
-        <div>
-          <div class="sx-kicker sx-reveal">Get in touch</div>
-          <h2 class="sx-h2 sx-reveal" style="max-width:none">Drop us a message today!</h2>
-          <p class="sx-lead sx-reveal">Our support team typically responds within 24 business hours.</p>
-
-          <ul class="sx-problems">
-            <li class="sx-reveal" style="--d:.1s">
-              <span class="sx-ico" aria-hidden="true"><Icon name="tabler:mail" class="h-5 w-5" /></span>
-              <div>
-                <div class="sx-p-t">Email</div>
-                <div class="sx-p-d"><a href={`mailto:${email}`}>{email}</a></div>
-              </div>
-            </li>
-            <li class="sx-reveal" style="--d:.15s">
-              <span class="sx-ico" aria-hidden="true"><Icon name="tabler:phone" class="h-5 w-5" /></span>
-              <div>
-                <div class="sx-p-t">Phone</div>
-                <div class="sx-p-d"><a href={`tel:${phoneHref}`}>{phone}</a></div>
-              </div>
-            </li>
-            <li class="sx-reveal" style="--d:.2s">
-              <span class="sx-ico" aria-hidden="true"><Icon name="tabler:map-pin" class="h-5 w-5" /></span>
-              <div>
-                <div class="sx-p-t">Location</div>
-                <div class="sx-p-d">Ghanshyam Enclave, Plot No. 281, B5, Mayfair Lagoon Road, Jayadev Vihar, Bhubaneswar, Odisha 751013, India. Serving clients across the globe.</div>
-              </div>
-            </li>
-            <li class="sx-reveal" style="--d:.3s">
-              <span class="sx-ico" aria-hidden="true"><Icon name="tabler:clock" class="h-5 w-5" /></span>
-              <div>
-                <div class="sx-p-t">Response time</div>
-                <div class="sx-p-d">Typically within 24 business hours.</div>
-              </div>
-            </li>
-          </ul>
+    <section class="svc-sec" id="help">
+      <div class="wrap">
+        <div class="svc-head rv">
+          <span class="pill-tag">We are here to help!</span>
+          <h2 class="svc-h2">Websites, content, <em>SEO and care.</em></h2>
         </div>
-
-        <form class="sx-form sx-reveal" id="contact-form" data-endpoint={formEndpoint} data-email={email} novalidate>
-          <div class="sx-field">
-            <label for="cf-name">Name</label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" required />
-          </div>
-          <div class="sx-field">
-            <label for="cf-email">Email</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="sx-field">
-            <label for="cf-topic">What is it about?</label>
-            <select id="cf-topic" name="topic">
-              <option value="">Choose one (optional)</option>
-              <option value="Website">Website</option>
-              <option value="Content">Content / Articles</option>
-              <option value="SEO">SEO</option>
-              <option value="Product Description">Product descriptions</option>
-              <option value="Other">Something else</option>
-            </select>
-          </div>
-          <div class="sx-field">
-            <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="6" required></textarea>
-          </div>
-          <div class="sx-hp" aria-hidden="true">
-            <label>Leave this empty <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label>
-          </div>
-          <button class="sx-btn sx-btn-primary" type="submit">Send message <i>↗</i></button>
-          <p class="sx-form-note">By submitting this contact form, you acknowledge and agree to the collection of your personal information.</p>
-          <p class="sx-form-status" id="contact-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- 3. WHAT WE CAN HELP WITH -->
-    <section class="sx-section sx-alt" id="help">
-      <div class="sx-wrap">
-        <div class="sx-head">
-          <div class="sx-kicker sx-reveal">We are here to help!</div>
-          <h2 class="sx-h2 sx-reveal">Websites, content, SEO and care.</h2>
-        </div>
-        <div class="sx-bento">
-          {help.map((h, i) => (
-            <article class="sx-card sx-glow sx-reveal sx-b6" style={`--d:${(i % 2) * 0.08}s`}>
-              <div class="sx-card-k">{h.k}</div>
-              <h3>{h.t}</h3>
-              <p>{h.d}</p>
+        <div class="svc-cards">
+          {help.map((f, i) => (
+            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
+              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- 4. WHAT HAPPENS NEXT -->
-    <section class="sx-section" id="next">
-      <div class="sx-wrap">
-        <div class="sx-head">
-          <div class="sx-kicker sx-reveal">What happens next</div>
-          <h2 class="sx-h2 sx-reveal">No giant proposal. No unnecessary package.</h2>
+    <section class="svc-band" id="next" style="margin-bottom:0">
+      <div class="wrap svc-duo">
+        <div class="rv">
+          <div class="eyebrow">What happens next</div>
+          <h2 class="svc-h2">No giant proposal. <em>No unnecessary package.</em></h2>
         </div>
-        <ol class="sx-tl sx-watch" style={`--n:${next.length}`}>
+        <div class="steps">
           {next.map((s) => (
-            <li>
-              <span class="sx-tl-dot">{s.dot}</span>
-              <div class="sx-tl-k">{s.k}</div>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
-            </li>
+            <article class="step rv">
+              <span class="sn">{s.n}</span>
+              <div><h3>{s.title}</h3><p>{s.text}</p></div>
+            </article>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
-  </div>
-</Layout>
-
-<style is:global>
-  .sx-page .sx-form { display: grid; gap: 18px; padding: clamp(24px, 4vw, 40px); background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .35); }
-  .sx-page .sx-field { display: grid; gap: 8px; }
-  .sx-page .sx-field label { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
-  .sx-page .sx-field input, .sx-page .sx-field textarea, .sx-page .sx-field select { width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; transition: border-color .2s ease, box-shadow .2s ease; }
-  .sx-page .sx-field textarea { min-height: 150px; resize: vertical; }
-  .sx-page .sx-field input:focus, .sx-page .sx-field textarea:focus, .sx-page .sx-field select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(31, 95, 85, .25); }
-  .dark .sx-page .sx-field input:focus, .dark .sx-page .sx-field textarea:focus, .dark .sx-page .sx-field select:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(217, 255, 67, .25); }
-  .sx-page .sx-field .is-bad { border-color: var(--red); }
-  .sx-page .sx-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .sx-page .sx-form .sx-btn { justify-self: start; cursor: pointer; }
-  .sx-page .sx-form-note { font-size: 13px; line-height: 1.5; margin: 0; }
-  .sx-page .sx-form-status { font-size: 14px; font-weight: 700; margin: 0; min-height: 1.4em; color: var(--green); }
-  .dark .sx-page .sx-form-status { color: var(--lime); }
-  .sx-page .sx-form-status.is-error { color: var(--red); }
-  .sx-page .sx-p-d a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  .dark .sx-page .sx-p-d a { color: var(--lime); }
-</style>
+  </main>
+</LirenLayout>
 
 <script>
   function initContactForm() {
