@@ -58,15 +58,6 @@ const plans = [
   { name: 'Premium', note: 'For larger catalogues', text: 'For businesses with substantial product ranges that need consistent descriptions at scale.', li: ['Bulk-order planning', 'Consistent writing standards', 'Volume-based pricing'], featured: false },
 ];
 
-const readingLinks = [
-  { href: '/product-descriptions-that-sell/', text: 'How to write product descriptions that sell' },
-  { href: '/copywriting-cliches-kill-your-conversion-rate/', text: 'Copywriting that converts' },
-];
-const serviceLinks = [
-  { href: '/seo-article-writing/', text: 'SEO article writing' },
-  { href: '/seo-copywriting/', text: 'SEO copywriting' },
-  { href: '/website-development/', text: 'Website development' },
-];
 ---
 
 <LirenLayout metadata={metadata} pageClass="svc-page">
@@ -206,19 +197,6 @@ const serviceLinks = [
         <h2 class="serif cta-heading">Let’s make your descriptions <em>shine.</em></h2>
         <p class="page-lead">You’ve already invested in your products. Let’s make the shoppers notice what they’re worth.</p>
         <div class="acts"><a class="btn btn-primary" href={sampleLink}>Request a free sample <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
-
-    <section class="svc-related" aria-label="Related pages">
-      <div class="wrap cols">
-        <div class="rv">
-          <div class="eyebrow">Related reading</div>
-          <ul>{readingLinks.map((l) => <li><a href={l.href}>{l.text}<span aria-hidden="true">↗</span></a></li>)}</ul>
-        </div>
-        <div class="rv">
-          <div class="eyebrow">Related services</div>
-          <ul>{serviceLinks.map((l) => <li><a href={l.href}>{l.text}<span aria-hidden="true">↗</span></a></li>)}</ul>
-        </div>
       </div>
     </section>
   </main>

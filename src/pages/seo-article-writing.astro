@@ -52,16 +52,6 @@ const packages = [
   { name: 'Premium', note: 'For larger content plans', price: '$1,280', articles: '20', delivery: '40 business days', featured: false },
 ];
 
-const readingLinks = [
-  { href: '/content-marketing-guide/', text: 'Content marketing for small businesses' },
-  { href: '/keyword-research/', text: 'Keyword research for small businesses' },
-  { href: '/improve-content-writing-quality/', text: 'Improve content writing quality' },
-];
-const serviceLinks = [
-  { href: '/seo-services/', text: 'SEO services' },
-  { href: '/seo-copywriting/', text: 'SEO copywriting' },
-  { href: '/product-description-writing/', text: 'Product descriptions' },
-];
 ---
 
 <LirenLayout metadata={metadata} pageClass="svc-page">
@@ -200,19 +190,6 @@ const serviceLinks = [
         <h2 class="serif cta-heading">Have a topic in mind? Let’s make it <em>useful.</em></h2>
         <p class="page-lead">Tell us what you want to communicate, who you’re trying to reach and what you want your content to achieve. We’ll help you take it from there.</p>
         <div class="acts"><a class="btn btn-primary" href={enquiryLink}>Discuss your project <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
-
-    <section class="svc-related" aria-label="Related pages">
-      <div class="wrap cols">
-        <div class="rv">
-          <div class="eyebrow">Related reading</div>
-          <ul>{readingLinks.map((l) => <li><a href={l.href}>{l.text}<span aria-hidden="true">↗</span></a></li>)}</ul>
-        </div>
-        <div class="rv">
-          <div class="eyebrow">Related services</div>
-          <ul>{serviceLinks.map((l) => <li><a href={l.href}>{l.text}<span aria-hidden="true">↗</span></a></li>)}</ul>
-        </div>
       </div>
     </section>
   </main>

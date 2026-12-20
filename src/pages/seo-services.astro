@@ -54,16 +54,6 @@ const paths = [
   { k: 'Needs a rethink', t: 'Rebuild with SEO at the core', d: 'When the site itself is the limit.', feat: false, cta: 'Talk it through', li: ['Restructured pages and navigation', 'Redesigned for speed and usability', 'Redirects and migration handled'] },
 ];
 
-const readingLinks = [
-  { href: '/keyword-research/', text: 'Keyword research for small businesses' },
-  { href: '/directory-listing-local-business/', text: 'Local SEO and Google Business Profile' },
-  { href: '/hiring-tips-seo-company-odisha/', text: 'How to choose an SEO company' },
-];
-const serviceLinks = [
-  { href: '/website-development/', text: 'Website development' },
-  { href: '/seo-copywriting/', text: 'SEO copywriting' },
-  { href: '/seo-article-writing/', text: 'SEO article writing' },
-];
 ---
 
 <LirenLayout metadata={metadata} pageClass="svc-page">
@@ -188,19 +178,6 @@ const serviceLinks = [
         <h2 class="serif cta-heading">Rethink your <em>SEO strategy.</em></h2>
         <p class="page-lead">No giant proposal. Tell us about your website and your goals. We’ll show you what to fix first.</p>
         <div class="acts"><a class="btn btn-primary" href={enquiryLink}>Book a free consultation <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
-
-    <section class="svc-related" aria-label="Related pages">
-      <div class="wrap cols">
-        <div class="rv">
-          <div class="eyebrow">Related reading</div>
-          <ul>{readingLinks.map((l) => <li><a href={l.href}>{l.text}<span aria-hidden="true">↗</span></a></li>)}</ul>
-        </div>
-        <div class="rv">
-          <div class="eyebrow">Related services</div>
-          <ul>{serviceLinks.map((l) => <li><a href={l.href}>{l.text}<span aria-hidden="true">↗</span></a></li>)}</ul>
-        </div>
       </div>
     </section>
   </main>

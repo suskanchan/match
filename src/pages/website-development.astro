@@ -67,15 +67,6 @@ const faqs = [
   { q: 'Can I edit the website myself?', a: 'Yes. WordPress lets you change text and images without code. We’ll show you how, and we’re there when you’d rather leave it to us.' },
 ];
 
-const readingLinks = [
-  { href: '/ecommerce-website-mistakes/', text: 'Ecommerce website mistakes to avoid' },
-  { href: '/keyword-research/', text: 'Keyword research for small businesses' },
-];
-const serviceLinks = [
-  { href: '/seo-services/', text: 'SEO services' },
-  { href: '/seo-copywriting/', text: 'SEO copywriting' },
-  { href: '/seo-article-writing/', text: 'SEO article writing' },
-];
 ---
 <LirenLayout metadata={metadata} pageClass="svc-page wd-page">
   <main id="main">
@@ -235,19 +226,6 @@ const serviceLinks = [
         <h2 class="serif cta-heading">Let’s build your <em>online presence.</em></h2>
         <p class="page-lead">Tell us about your business and what you need. We typically reply within 24 hours.</p>
         <div class="acts"><a class="btn btn-primary" href={quoteLink}>Get a free quote <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
-
-    <section class="svc-related" aria-label="Related pages">
-      <div class="wrap cols">
-        <div class="rv">
-          <div class="eyebrow">Related reading</div>
-          <ul>{readingLinks.map((l) => <li><a href={l.href}>{l.text}<span aria-hidden="true">↗</span></a></li>)}</ul>
-        </div>
-        <div class="rv">
-          <div class="eyebrow">Related services</div>
-          <ul>{serviceLinks.map((l) => <li><a href={l.href}>{l.text}<span aria-hidden="true">↗</span></a></li>)}</ul>
-        </div>
       </div>
     </section>
   </main>

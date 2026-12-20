@@ -526,3 +526,6 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-rad
 .sf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:28px;border-top:1px solid #faf8f41a;font-size:13px;color:#a8a398}
 @media(max-width:1023px){.sf-top{flex-direction:column;align-items:flex-start}.sf-mail{align-items:flex-start}.sf-mail p{text-align:left}.sf-grid{grid-template-columns:repeat(2,1fr)}.sf-brand{grid-column:1/-1}.home-cta{padding:100px 0 110px;margin-top:68px}}
 @media(max-width:767px){.site-ft{padding:64px 0 32px}.sf-top{padding-bottom:48px}.sf-grid{padding:48px 0;gap:36px 24px}.sf-studio{grid-column:1/-1}}
+
+/* plans: flat accordions, same as "In every plan" */
+details.cmp{background:none;border:0;border-radius:0;padding:0}
