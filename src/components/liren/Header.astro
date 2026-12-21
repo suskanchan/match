@@ -1,11 +1,49 @@
 ---
 import LirenLogo from './LirenLogo.astro';
+
+const nav = [
+  { text: 'About', href: '/about-us/' },
+  {
+    text: 'Services',
+    links: [
+      { text: 'Website Development', href: '/website-development/' },
+      { text: 'Copy Writing', href: '/seo-copywriting/' },
+      { text: 'Article Writing', href: '/seo-article-writing/' },
+      { text: 'Product Descriptions', href: '/product-description-writing/' },
+      { text: 'SEO Services', href: '/seo-services/' },
+    ],
+  },
+  {
+    text: 'Blog',
+    links: [
+      { text: 'Blog Index', href: '/blog/' },
+      { text: 'Category Archive Index', href: '/categories/' },
+    ],
+  },
+  { text: 'Contact', href: '/contact/' },
+];
 ---
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Top League Technologies, home"><LirenLogo /></a>
     <nav class="links" aria-label="Primary">
-      <a href="/#method">Services</a><a href="/#proof">Our work</a><a href="/#plans">Plans</a><a href="/about-us/">About</a><a href="/blog/">Blog</a>
+      {nav.map((item) =>
+        item.links ? (
+          <div class="dd">
+            <button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true">
+              {item.text}
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <ul class="dd-menu">
+              {item.links.map((l) => (
+                <li><a href={l.href}>{l.text}</a></li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <a href={item.href}>{item.text}</a>
+        )
+      )}
     </nav>
     <div class="navr">
       <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"></path></svg></button>
@@ -16,7 +54,49 @@ import LirenLogo from './LirenLogo.astro';
 </header>
 <div class="mm" id="mm" aria-hidden="true">
   <div style="display:flex;justify-content:space-between;align-items:center"><a class="logo" href="/" aria-label="Top League Technologies, home"><LirenLogo /></a><button class="icon-btn" id="mmx" type="button" aria-label="Close menu">✕</button></div>
-  <ul><li><a href="/#method"><span>01</span>Services</a></li><li><a href="/#proof"><span>02</span>Our work</a></li><li><a href="/#plans"><span>03</span>Plans</a></li><li><a href="/about-us/"><span>04</span>About</a></li><li><a href="/blog/"><span>05</span>Blog</a></li></ul>
+  <ul>
+    {nav.map((item, i) => (
+      <li>
+        {item.links ? (
+          <>
+            <p class="mm-h"><span>{String(i + 1).padStart(2, '0')}</span>{item.text}</p>
+            <ul class="mm-sub">
+              {item.links.map((l) => (
+                <li><a href={l.href}>{l.text}</a></li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <a href={item.href}><span>{String(i + 1).padStart(2, '0')}</span>{item.text}</a>
+        )}
+      </li>
+    ))}
+  </ul>
   <a class="cta-card" href="/contact/"><span>Free consultation</span><span class="btn-accent" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:16px">↗</span></a>
 </div>
 
+<script>
+  const dds = Array.from(document.querySelectorAll<HTMLElement>('.nav .dd'));
+  const closeAll = (except?: HTMLElement) =>
+    dds.forEach((d) => {
+      if (d !== except) d.querySelector('.dd-btn')?.setAttribute('aria-expanded', 'false');
+    });
+  dds.forEach((d) => {
+    const btn = d.querySelector<HTMLButtonElement>('.dd-btn')!;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      closeAll(d);
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.dd')) closeAll();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const openBtn = document.querySelector<HTMLButtonElement>('.dd-btn[aria-expanded="true"]');
+      closeAll();
+      openBtn?.focus();
+    }
+  });
+</script>
