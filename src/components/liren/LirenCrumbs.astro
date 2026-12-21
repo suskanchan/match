@@ -3,8 +3,10 @@ import { getCanonical } from '~/utils/permalinks';
 
 export interface Props {
   items: Array<{ text: string; href?: string }>;
+  /** Keep the current page for screen readers and structured data, but out of sight. */
+  hideCurrent?: boolean;
 }
-const { items } = Astro.props;
+const { items, hideCurrent = false } = Astro.props;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -22,7 +24,7 @@ const schema = {
   <ol>
     {
       items.map(({ text, href }, i) => (
-        <li>
+        <li class={hideCurrent && i === items.length - 1 ? 'bl-sr' : undefined}>
           {href && i < items.length - 1 ? <a href={href}>{text}</a> : <span aria-current="page">{text}</span>}
         </li>
       ))

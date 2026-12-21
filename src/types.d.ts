@@ -31,6 +31,9 @@ export interface Post {
   /** Rendered Astro component factory for the post body. */
   Content?: AstroComponentFactory;
 
+  /** Headings found in the post body (used for the table of contents). */
+  headings?: Array<{ depth: number; slug: string; text: string }>;
+
   /** Estimated reading time in minutes. */
   readingTime?: number;
 }

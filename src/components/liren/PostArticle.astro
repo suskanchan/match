@@ -1,0 +1,156 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import LirenCrumbs from '~/components/liren/LirenCrumbs.astro';
+import type { Post } from '~/types';
+import { getPermalink } from '~/utils/permalinks';
+import { getFormattedDate } from '~/utils/utils';
+import { categoryColor } from '~/utils/blogMeta';
+
+export interface Props {
+  post: Post & { image?: ImageMetadata | string };
+  url: string | URL;
+  crumbs: Array<{ text: string; href?: string }>;
+}
+
+const { post, url, crumbs } = Astro.props;
+const updateDate = post.updateDate;
+const updated = updateDate && updateDate.getTime() !== post.publishDate.getTime();
+
+// Table of contents: the post's own h2 headings.
+const toc = (post.headings ?? []).filter((h) => h.depth === 2);
+
+const shareUrl = encodeURIComponent(String(url));
+const shareText = encodeURIComponent(post.title);
+const shares = [
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}` },
+  { label: 'X', href: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}` },
+  { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}` },
+  { label: 'WhatsApp', href: `https://wa.me/?text=${shareText}%20${shareUrl}` },
+];
+const image = typeof post.image === 'string' ? undefined : post.image;
+---
+
+<article class="po">
+  <header class="po-hero">
+    <div class="wrap">
+      <LirenCrumbs items={crumbs} hideCurrent />
+      <div class="bl-info po-info">
+        {
+          post.category && (
+            <a class="cat" href={getPermalink(post.category.slug, 'category')}>
+              <i style={`background:${categoryColor(post.category.title)}`} aria-hidden="true" />
+              {post.category.title}
+            </a>
+          )
+        }
+        <time datetime={post.publishDate.toISOString()}>{getFormattedDate(post.publishDate)}</time>
+        {
+          updated && updateDate && (
+            <span>
+              Updated <time datetime={updateDate.toISOString()}>{getFormattedDate(updateDate)}</time>
+            </span>
+          )
+        }
+        {post.readingTime ? <span>{post.readingTime} min read</span> : null}
+      </div>
+      <h1 class="po-h1">{post.title}</h1>
+      {post.excerpt && <p class="wd-lead po-lead">{post.excerpt}</p>}
+    </div>
+  </header>
+
+  {
+    image && (
+      <div class="wrap">
+        <div class="po-cover">
+          <Image
+            src={image}
+            widths={[640, 1000, 1400, 1800]}
+            sizes="(max-width: 1260px) 100vw, 1216px"
+            alt={post.imageAlt || ''}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    )
+  }
+
+  <div class="wrap po-layout">
+    {
+      toc.length > 1 && (
+        <aside class="po-toc" aria-label="In this article">
+          <details open>
+            <summary>In this article</summary>
+            <ol>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </aside>
+      )
+    }
+
+    <div class="po-main">
+      <div class="po-body"><slot /></div>
+
+      {
+        post.tags && post.tags.length > 0 && (
+          <div class="po-tags">
+            <span class="lab">Tagged</span>
+            <ul>
+              {post.tags.map((t) => (
+                <li>
+                  <a href={getPermalink(t.slug, 'tag')}>{t.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <div class="po-share">
+        <span class="lab">Share</span>
+        <ul>
+          {
+            shares.map((s) => (
+              <li>
+                <a href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<script>
+  // Highlight the table-of-contents entry for the section being read. No motion, just a state.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.po-toc a'));
+  const map = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const heads = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  if (heads.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            map.get(e.target.id)?.setAttribute('aria-current', 'true');
+          }
+        });
+      },
+      { rootMargin: '-15% 0px -75% 0px' }
+    );
+    heads.forEach((h) => io.observe(h));
+  }
+  // On small screens the contents list starts closed.
+  if (window.matchMedia('(max-width: 1023px)').matches) {
+    document.querySelector('.po-toc details')?.removeAttribute('open');
+  }
+</script>

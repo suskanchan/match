@@ -1,0 +1,36 @@
+---
+import { APP_BLOG } from 'astrowind:config';
+import BlogCard from '~/components/liren/BlogCard.astro';
+import { getRelatedPosts } from '~/utils/blog';
+import { getBlogPermalink } from '~/utils/permalinks';
+import type { Post } from '~/types';
+
+export interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const related = post.tags ? await getRelatedPosts(post, 4) : [];
+---
+
+{
+  APP_BLOG.isRelatedPostsEnabled && related.length > 0 ? (
+    <section class="wd-alt po-related">
+      <div class="wrap">
+        <div class="wd-head rv">
+          <span class="pill-tag">Keep reading</span>
+          <h2 class="wd-h2">More from <em>the blog.</em></h2>
+        </div>
+        <div class="bl-grid">
+          {related.map((p) => (
+            <div class="rv">
+              <BlogCard post={p} />
+            </div>
+          ))}
+        </div>
+        <p class="bl-back">
+          <a href={getBlogPermalink()}>View all posts →</a>
+        </p>
+      </div>
+    </section>
+  ) : null
+}
