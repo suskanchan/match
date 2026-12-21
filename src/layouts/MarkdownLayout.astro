@@ -1,9 +1,9 @@
 ---
 /**
- * MarkdownLayout: wraps .md pages (terms, privacy...) in the SX look.
- * Dark header + short dark title band, then a readable text column.
+ * MarkdownLayout: wraps .md pages (terms, privacy...) in the Liren look.
+ * Compact title block, sticky section list, then a readable text column.
  */
-import Layout from '~/layouts/PageLayout.astro';
+import LirenLayout from '~/layouts/LirenLayout.astro';
 import type { MetaData } from '~/types';
 
 export interface Props {
@@ -11,44 +11,71 @@ export interface Props {
     title?: string;
     description?: string;
   };
+  headings?: Array<{ depth: number; slug: string; text: string }>;
 }
 
-const { frontmatter } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
 
 const metadata: MetaData = {
   title: frontmatter?.title,
   description: frontmatter?.description,
 };
+
+const toc = headings.filter((h) => h.depth === 2);
 ---
 
-<Layout metadata={metadata} pageClass="product-description-page">
-  <div class="sx-page">
-    <section class="sx-hero sx-doc-hero">
-      <div class="sx-wrap">
-        <div class="sx-pill"><span class="sx-dot"></span> Legal</div>
-        <h1>{frontmatter.title}</h1>
+<LirenLayout metadata={metadata} pageClass="bl-page po-page lg-page">
+  <main id="main">
+    <header class="po-hero lg-hero">
+      <div class="wrap">
+        <span class="pill-tag">Legal</span>
+        <h1 class="po-h1">{frontmatter.title}</h1>
       </div>
-    </section>
+    </header>
 
-    <section class="sx-section">
-      <div class="sx-wrap">
-        <article
-          class="sx-doc prose prose-lg max-w-3xl dark:prose-invert prose-headings:font-heading prose-headings:tracking-tighter prose-headings:font-bold prose-headings:text-[var(--ink)] prose-strong:text-[var(--ink)] prose-a:text-[var(--green)] dark:prose-a:text-[var(--lime)]"
-        >
-          <slot />
-        </article>
+    <div class="wrap po-layout lg-layout">
+      {
+        toc.length > 1 && (
+          <aside class="po-toc" aria-label="In this document">
+            <details open>
+              <summary>In this document</summary>
+              <ol>
+                {toc.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </aside>
+        )
+      }
+      <div class="po-main">
+        <div class="po-body"><slot /></div>
       </div>
-    </section>
-  </div>
-</Layout>
+    </div>
+  </main>
+</LirenLayout>
 
-<style is:global>
-  .sx-page .sx-doc-hero { padding: 130px 0 56px; }
-  .sx-page .sx-doc-hero h1 { max-width: none; margin: 0; font-size: clamp(40px, 5.5vw, 72px); }
-  .sx-page .sx-doc p, .sx-page .sx-doc li { color: var(--muted); }
-  .sx-page .sx-doc li::marker { color: var(--green); }
-  .sx-page .sx-doc blockquote { border-left: 3px solid var(--red); background: var(--alt); padding: 14px 20px; border-radius: 0 12px 12px 0; font-style: normal; color: var(--ink); }
-  .sx-page .sx-doc blockquote p { color: inherit; }
-  .sx-page .sx-doc hr { border-color: var(--line); }
-  .dark .sx-page .sx-doc li::marker { color: var(--lime); }
-</style>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.po-toc a'));
+  const map = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const heads = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  if (heads.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            map.get(e.target.id)?.setAttribute('aria-current', 'true');
+          }
+        });
+      },
+      { rootMargin: '-15% 0px -75% 0px' }
+    );
+    heads.forEach((h) => io.observe(h));
+  }
+  if (window.matchMedia('(max-width: 1023px)').matches) {
+    document.querySelector('.po-toc details')?.removeAttribute('open');
+  }
+</script>

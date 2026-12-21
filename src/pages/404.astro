@@ -1,24 +1,56 @@
 ---
-import Layout from '~/layouts/Layout.astro';
-import { getHomePermalink } from '~/utils/permalinks';
+import LirenLayout from '~/layouts/LirenLayout.astro';
+import { getHomePermalink, getBlogPermalink } from '~/utils/permalinks';
 
-const metadata = { title: `Error 404`, robots: { index: false, follow: true } };
+const metadata = { title: 'Page not found', robots: { index: false, follow: true } };
+
+const links = [
+  { title: 'Home', text: 'Start again from the beginning.', href: getHomePermalink() },
+  { title: 'Our services', text: 'Websites, content and SEO.', href: '/website-development/' },
+  { title: 'The blog', text: 'Guides on websites, content and SEO.', href: getBlogPermalink() },
+  { title: 'Contact us', text: 'Tell us what you were looking for.', href: '/contact/' },
+];
 ---
 
-<Layout metadata={metadata}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
-          <span class="sr-only">Error</span>
-          <span class="text-primary">404</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">Sorry, we couldn't find this page.</p>
-        <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
-          But don't worry, you can find plenty of other things on our homepage.
-        </p>
-        <a rel="noopener noreferrer" href={getHomePermalink()} class="btn ml-4">Back to homepage</a>
+<LirenLayout metadata={metadata} pageClass="svc-page wd-page nf-page">
+  <main id="main">
+    <section class="wd-hero nf-hero">
+      <div class="wrap wd-hero-grid">
+        <div>
+          <span class="pill-tag">Error 404</span>
+          <h1 class="wd-h1">This page <span class="hand">wandered</span> off.</h1>
+          <p class="wd-lead">The link may be old, or the address mistyped. Here is where to go next.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href={getHomePermalink()}>Back to homepage <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="/contact/">Tell us <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="nf-art" aria-hidden="true">
+          <span class="nf-blob"></span>
+          <span class="nf-hatch"></span>
+          <span class="nf-num">404</span>
+        </div>
       </div>
-    </div>
-  </section>
-</Layout>
+    </section>
+
+    <section class="wd-alt nf-links">
+      <div class="wrap wd-split">
+        <div>
+          <span class="pill-tag">Try one of these</span>
+          <h2 class="wd-h2">Find your <em>way back.</em></h2>
+        </div>
+        <ul class="ct-svc">
+          {links.map((v) => (
+            <li>
+              <a href={v.href}>
+                <span class="t">{v.title}</span>
+                <span class="d">{v.text}</span>
+                <span class="a" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</LirenLayout>
