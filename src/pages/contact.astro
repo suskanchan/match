@@ -16,57 +16,49 @@ const phoneHref = '+919439580258';
 // paste your form service URL here (Formspree, Web3Forms, a Pages Function...).
 const formEndpoint = 'https://formspree.io/f/xjywyepr';
 
-const help = [
-  { n: '01', type: 'Websites', title: 'Websites', text: 'Fast, thoughtful WordPress builds that are made to perform, not simply launch.' },
-  { n: '02', type: 'Content', title: 'Content', text: 'Clear, useful content shaped around your customers, your voice and your search goals.' },
-  { n: '03', type: 'SEO + Social', title: 'SEO + Social', text: 'Search visibility and campaigns that keep your business in front of the people looking for it.' },
-  { n: '04', type: 'Care + Data', title: 'Care + Data', text: 'Maintenance, analytics, reporting and the everyday details that make digital feel effortless.' },
+const services = [
+  { title: 'Website development', text: 'Fast, thoughtful WordPress builds made to perform.', href: '/website-development/' },
+  { title: 'SEO article writing', text: 'Useful articles shaped around your customers and search goals.', href: '/seo-article-writing/' },
+  { title: 'SEO copywriting', text: 'Clear page copy that tells visitors why to choose you.', href: '/seo-copywriting/' },
+  { title: 'Product descriptions', text: 'Descriptions that help shoppers decide and help products get found.', href: '/product-description-writing/' },
+  { title: 'SEO services', text: 'Audits, fixes and steady work that keep you visible.', href: '/seo-services/' },
 ];
 
 const next = [
-  { n: '01', title: 'Tell us about the business', text: 'Who you serve and what you want your online presence to do.' },
-  { n: '02', title: 'Share the goal and the budget', text: 'No giant proposal. No unnecessary package. Just what you need.' },
-  { n: '03', title: 'We work out the plan', text: 'We come back with a practical digital plan, built from there.' },
+  { n: '01', title: 'Tell us about the business', text: 'Who you serve and what you want your site to do.' },
+  { n: '02', title: 'Share the goal and budget', text: 'Just what you need, nothing extra.' },
+  { n: '03', title: 'We send a practical plan', text: 'Built from what you told us, in plain words.' },
 ];
 ---
 
-<LirenLayout metadata={metadata} pageClass="svc-page">
+<LirenLayout metadata={metadata} pageClass="svc-page wd-page ct-page">
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <span class="pill-tag">Contact</span>
-        <h1 class="page-hero-title serif">Let’s <em>Connect!</em></h1>
-        <p class="page-lead">Start with the business, the goal and the budget. We’ll work out the digital plan from there.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href="#form">Write to us <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost" href={`mailto:${email}`}>Email directly <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="eyebrow svc-since">Our support team typically responds within 24 business hours.</div>
-      </div>
-    </section>
-
-    <section class="svc-sec" id="form">
-      <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">Get in touch</span>
-          <h2 class="svc-h2">Drop us a <em>message today!</em></h2>
-          <p class="page-lead">Our support team typically responds within 24 business hours.</p>
-        </div>
-        <div class="ct-grid">
-          <dl class="ct-info rv">
+    <section class="wd-hero ct-hero" id="form">
+      <div class="wrap wd-hero-grid ct-hero-grid">
+        <div>
+          <span class="pill-tag">Contact</span>
+          <h1 class="wd-h1">Let’s <span class="hand">connect.</span></h1>
+          <p class="wd-lead">Start with the business, the goal and the budget. We’ll work out the plan from there.</p>
+          <dl class="ct-info">
             <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
             <div><dt>Phone</dt><dd><a href={`tel:${phoneHref}`}>{phone}</a></dd></div>
             <div><dt>Location</dt><dd>Ghanshyam Enclave, Plot No. 281, B5, Mayfair Lagoon Road, Jayadev Vihar, Bhubaneswar, Odisha 751013, India. Serving clients across the globe.</dd></div>
-            <div><dt>Response time</dt><dd>Typically within 24 business hours.</dd></div>
           </dl>
-          <form class="ct-form rv" id="contact-form" data-endpoint={formEndpoint} data-email={email} novalidate>
-            <div class="ct-field">
-              <label for="cf-name">Name</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" required />
-            </div>
-            <div class="ct-field">
-              <label for="cf-email">Email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="ct-art">
+          <span class="ct-blob" aria-hidden="true"></span>
+          <span class="ct-hatch" aria-hidden="true"></span>
+          <form class="ct-form" id="contact-form" data-endpoint={formEndpoint} data-email={email} novalidate>
+            <h2 class="ct-form-h">Drop us a message</h2>
+            <div class="ct-row">
+              <div class="ct-field">
+                <label for="cf-name">Name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required />
+              </div>
+              <div class="ct-field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required />
+              </div>
             </div>
             <div class="ct-field">
               <label for="cf-topic">What is it about?</label>
@@ -81,51 +73,55 @@ const next = [
             </div>
             <div class="ct-field">
               <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" rows="6" required></textarea>
+              <textarea id="cf-message" name="message" rows="5" required></textarea>
             </div>
             <div class="ct-hp" aria-hidden="true">
               <label>Leave this empty <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label>
             </div>
             <button class="btn btn-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
-            <p class="ct-note">By submitting this contact form, you acknowledge and agree to the collection of your personal information.</p>
+            <p class="ct-note">We typically respond within 24 business hours. By submitting this form, you agree to the collection of your personal information.</p>
             <p class="ct-status" id="contact-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
 
-    <section class="svc-sec" id="help">
+    <section class="wd-alt" id="next">
       <div class="wrap">
-        <div class="svc-head rv">
-          <span class="pill-tag">We are here to help!</span>
-          <h2 class="svc-h2">Websites, content, <em>SEO and care.</em></h2>
+        <div class="wd-head">
+          <span class="pill-tag">What happens next</span>
+          <h2 class="wd-h2 ct-h2">No giant proposal. <em>No unnecessary package.</em></h2>
         </div>
-        <div class="svc-cards">
-          {help.map((f, i) => (
-            <article class={`fmt rv${i === 0 ? ' feat' : ''}`}>
-              <div class="top"><span class="n">{f.n}</span><span class="t">{f.type}</span></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+        <div class="ct-next">
+          {next.map((s) => (
+            <article class="rv">
+              <span class="no">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="svc-band" id="next" style="margin-bottom:0">
-      <div class="wrap svc-duo">
-        <div class="rv">
-          <div class="eyebrow">What happens next</div>
-          <h2 class="svc-h2">No giant proposal. <em>No unnecessary package.</em></h2>
+    <section class="wd-sec ct-help" id="help">
+      <div class="wrap wd-split">
+        <div>
+          <span class="pill-tag">We are here to help</span>
+          <h2 class="wd-h2">Websites, content, <em>SEO and care.</em></h2>
+          <p class="lede">Not sure which one you need? Write to us anyway. We’ll point you the right way.</p>
         </div>
-        <div class="steps">
-          {next.map((s) => (
-            <article class="step rv">
-              <span class="sn">{s.n}</span>
-              <div><h3>{s.title}</h3><p>{s.text}</p></div>
-            </article>
+        <ul class="ct-svc">
+          {services.map((v) => (
+            <li>
+              <a href={v.href}>
+                <span class="t">{v.title}</span>
+                <span class="d">{v.text}</span>
+                <span class="a" aria-hidden="true">→</span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   </main>
